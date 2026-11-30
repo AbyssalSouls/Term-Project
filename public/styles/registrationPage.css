@@ -13,7 +13,6 @@ body {
     flex-direction: column;
 }
 
-/* Header */
 .site-header {
     background-color: #0D1117;
     height: 120px;
@@ -30,7 +29,6 @@ body {
     font-weight: 700;
 }
 
-/* Main Register Section */
 .register-container {
     width: 100%;
     max-width: 440px;
@@ -71,7 +69,6 @@ body {
     border-color: #FF9800;
 }
 
-/* Password Visibility Icon */
 .password-group {
     position: relative;
 }
@@ -94,7 +91,6 @@ body {
     padding: 0;
 }
 
-/* Consent Checkboxes */
 .checkbox-group {
     display: flex;
     flex-direction: column;
@@ -129,7 +125,6 @@ body {
     text-decoration: underline;
 }
 
-/* Submit Button */
 .btn-register {
     width: 100%;
     padding: 18px;
@@ -150,7 +145,6 @@ body {
     background-color: #E68900;
 }
 
-/* Sign In Link */
 .login-prompt {
     margin-top: 14px;
     font-size: 0.95rem;
@@ -166,7 +160,6 @@ body {
     text-decoration: underline;
 }
 
-/* Footer */
 .site-footer {
     margin-top: auto;
     padding: 24px 16px;

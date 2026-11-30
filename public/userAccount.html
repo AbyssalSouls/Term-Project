@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link href="styles/userAccount.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="#" class="logo">Logo!</a>
+
+        <form class="search-form" action="#" method="get" role="search">
+            <input type="search" name="searchBar" placeholder="Search parts">
+        </form>
+
+        <nav class="header-actions">
+            <a href="userAccount.html" class="icon-btn active">
+                <img src="styles/images/profile.svg" alt="User icon" height="40">
+            </a>
+
+            <a href="paymentPage.html" class="icon-btn">
+                <img src="styles/images/cart.svg" alt="Cart icon" height="40">
+            </a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <section class="profile-header">
+            <div class="avatar-circle">
+                <p>:D</p>
+            </div>
+
+            <div class="profile-info">
+                <h1 class="username">Username</h1>
+
+                <div class="bio-box">
+                    <div class="bio-header">
+                        <h2 class="bio-label">BIO</h2>
+                        <a href="#" class="edit-bio-btn">
+                            <img src="styles/images/pencil.svg" alt="Edit icon" height="20">
+                        </a>
+                    </div>
+                    <p class="bio-text">etc. etc. etc.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="component-section">
+            <h2 class="section-title">Saved Components
+                <img src="styles/images/heart.svg" alt="Heart icon" height="20">
+            </h2>
+            <div class="component-grid">
+                <a href="#" class="component-card">
+                    <span>RAM IMG</span>
+                </a>
+                <a href="#" class="component-card">
+                    <span>GPU IMG</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="component-section">
+            <h2 class="section-title">Trending Components
+                <img src="styles/images/bolt.svg" alt="Bolt icon" height="20">
+            </h2>
+
+            <div class="component-grid">
+                <a href="#" class="component-card">
+                    <span>CPU IMG</span>
+                </a>
+                <a href="#" class="component-card">
+                    <span>MTHBRD IMG</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-links">
+            <a href="#">Terms & Conditions</a>
+            <span class="divider">|</span>
+            <a href="#">Contact Us</a>
+        </p>
+        <p class="copyright">© 2026 PCPartsHub. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
