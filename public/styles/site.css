@@ -145,7 +145,7 @@ a {
 }
 
 .page-footer {
-    margin-top: 48px;
+    margin-top: auto;
     padding: 28px 24px;
     color: var(--muted);
     background: var(--charcoal);
@@ -201,7 +201,7 @@ a {
 
     .primary-links {
         gap: 16px;
-        justify-content: space-between;
+        justify-content: space-around;
         font-size: .9rem;
     }
 

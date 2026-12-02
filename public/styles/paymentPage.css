@@ -13,26 +13,6 @@ body {
     flex-direction: column;
 }
 
-.site-header {
-    background-color: #0D1117;
-    min-height: 110px;
-    padding: 16px 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-}
-
-.logo {
-    font-family: 'Poppins', Arial, sans-serif;
-    color: #E5E7EB;
-    font-size: 2.5rem;
-    letter-spacing: 1px;
-    font-weight: 700;
-    text-decoration: none;
-    flex-shrink: 0;
-}
-
 .search-form {
     flex: 1;
     max-width: 520px;
@@ -102,7 +82,7 @@ body {
 }
 
 .section-box {
-    background-color: #0D1117;
+    background-color: #1F2937;
     border: 1.5px solid #4B5563;
     border-radius: 6px;
     padding: 24px;
@@ -156,7 +136,7 @@ body {
 
 .component-card {
     aspect-ratio: 1 / 1;
-    background-color: #1F2937;
+    background-color: #0D1117;
     border: 1.5px solid #4B5563;
     border-radius: 6px;
     color: #E5E7EB;
@@ -183,6 +163,7 @@ body {
     font-weight: 600;
     color: #E5E7EB;
     margin-top: 4px;
+    text-align: center;
 }
 
 .btn-confirm {
@@ -202,28 +183,6 @@ body {
 
 .btn-confirm:hover {
     background-color: #E68900;
-}
-
-.site-footer {
-    margin-top: auto;
-    padding: 24px 16px;
-    text-align: center;
-    font-size: 0.85rem;
-    color: #E5E7EB;
-    line-height: 1.5;
-}
-
-.footer-links a {
-    color: #E5E7EB;
-    text-decoration: none;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
-}
-
-.divider {
-    margin: 0 5px;
 }
 
 @media (max-width: 640px) {

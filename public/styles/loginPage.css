@@ -13,22 +13,6 @@ body {
     flex-direction: column;
 }
 
-.site-header {
-    background-color: #0D1117;
-    height: 120px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.logo {
-    font-family: 'Poppins', Arial;
-    color: #E5E7EB;
-    font-size: 3rem;
-    letter-spacing: 1px;
-    font-weight: 700;
-}
-
 .login-container {
     width: 100%;
     max-width: 440px;
@@ -101,24 +85,6 @@ body {
 }
 
 .register-prompt a:hover {
-    text-decoration: underline;
-}
-
-.site-footer {
-    margin-top: auto;
-    padding: 24px 16px;
-    text-align: center;
-    font-size: 0.85rem;
-    color: #E5E7EB;
-    line-height: 1.5;
-}
-
-.footer-links a {
-    color: #E5E7EB;
-    text-decoration: none;
-}
-
-.footer-links a:hover {
     text-decoration: underline;
 }
 
