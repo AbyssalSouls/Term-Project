@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PC PartsHub</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="main-header">
+      <form class="search-bar" id="search-form">
+        <input
+          type="search"
+          id="search"
+          aria-label="Search products"
+          placeholder="Search GPUs, CPUs, RAM, motherboards..."
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <div class="account">
+          <small>Welcome to</small>
+          <strong>PC PartsHub</strong>
+        </div>
+
+        <button class="cart-button" id="cart-button">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <nav class="navigation">
+      <button data-filter="" class="active">All Parts</button>
+      <button data-filter="gpu">Graphics Cards</button>
+      <button data-filter="50 series">RTX 50 Series</button>
+      <button data-filter="40 series">RTX 40 Series</button>
+      <button data-filter="cpu">Processors</button>
+      <button data-filter="motherboard">Motherboards</button>
+      <button data-filter="ram">RAM</button>
+      <a href="#promotions">Deals</a>
+    </nav>
+
+    <section class="promos" id="promotions">
+      <div class="promo-ribbon">Promotional Sale use code SFSU to save 15%</div>
+
+      <div class="promo-layout">
+        <div class="promo-content">
+          <span class="promo-label"> THE PC PARTSHUB SALE </span>
+
+          <h1>
+            BUILD YOUR OWN PC.<br />
+            WITH OUR HELP.
+          </h1>
+
+          <h2 class="discount-title">15% OFF</h2>
+
+          <div class="promo-actions">
+            <a href="#products" class="shop-button"> Shop PC Parts &rarr; </a>
+
+            <button class="copy-code" id="copy-code">CODE: SFSU</button>
+          </div>
+        </div>
+
+        <div class="promo-inventory">
+          <div class="hero-gpu">
+            <img src="images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
+            <span>GeForce RTX 5090</span>
+          </div>
+
+          <div class="hero-cpu">
+            <img src="images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
+            <span>AMD Ryzen 7</span>
+          </div>
+
+          <div class="hero-ram">
+            <img
+              src="images/gskill-trident-32.jpg"
+              alt="G.Skill Trident Z5 RGB DDR5"
+            />
+            <span>DDR5 Memory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <section class="component-section">
+        <h2>Shop by Component</h2>
+
+        <div class="component-grid">
+          <button class="component-card" data-filter="gpu">
+            <img src="images/rtx4090.jpg" alt="Graphics Cards" />
+            <h3>Graphics Cards</h3>
+            <p>High-performance GPUs for gaming and creative work.</p>
+          </button>
+
+          <button class="component-card" data-filter="cpu">
+            <img src="images/i9-14900k.jpg" alt="Processors" />
+            <h3>Processors</h3>
+            <p>Powerful CPUs for gaming, streaming and productivity.</p>
+          </button>
+
+          <button class="component-card" data-filter="ram">
+            <img src="images/corsair-ddr5-32.jpg" alt="RAM" />
+            <h3>Memory</h3>
+            <p>High-speed DDR5 memory for your next build.</p>
+          </button>
+
+          <button class="component-card" data-filter="motherboard">
+            <img src="images/asus-x670e.jpg" alt="Motherboards" />
+            <h3>Motherboards</h3>
+            <p>Reliable foundations for every PC build.</p>
+          </button>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-heading">
+          <h2>Featured PC Parts</h2>
+          <p id="result-count" aria-live="polite">Showing 20 of 20 products</p>
+        </div>
+
+        <div class="product-grid">
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="1999"
+          >
+            <img src="images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5090</h3>
+
+              <div class="specifications">
+                <span>32GB GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Flagship graphics performance for high-end gaming and creative
+                workloads.
+              </p>
+
+              <p class="price">$1,999.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="1199"
+          >
+            <img src="images/rtx5080.jpg" alt="NVIDIA GeForce RTX 5080" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5080</h3>
+
+              <div class="specifications">
+                <span>16GB GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Powerful graphics performance for demanding 4K gaming.
+              </p>
+
+              <p class="price">$1,199.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="899"
+          >
+            <img src="images/rtx5070ti.jpg" alt="NVIDIA GeForce RTX 5070 Ti" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5070 Ti</h3>
+
+              <div class="specifications">
+                <span>16GB GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Enthusiast graphics performance with advanced ray tracing.
+              </p>
+
+              <p class="price">$899.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="699"
+          >
+            <img src="images/rtx5070.jpg" alt="NVIDIA GeForce RTX 5070" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5070</h3>
+
+              <div class="specifications">
+                <span>12GB GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Excellent performance for high-refresh-rate 1440p gaming.
+              </p>
+
+              <p class="price">$699.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="499"
+          >
+            <img src="images/rtx5060ti.jpg" alt="NVIDIA GeForce RTX 5060 Ti" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5060 Ti</h3>
+
+              <div class="specifications">
+                <span>GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Midrange graphics performance for modern gaming systems.
+              </p>
+
+              <p class="price">$499.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 50 series"
+            data-price="349"
+          >
+            <img src="images/rtx5060.jpg" alt="NVIDIA GeForce RTX 5060" />
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+              <h3>NVIDIA GeForce RTX 5060</h3>
+
+              <div class="specifications">
+                <span>8GB GDDR7</span>
+                <span>PCIe 5.0</span>
+              </div>
+
+              <p class="description">
+                Modern graphics performance for mainstream gaming builds.
+              </p>
+
+              <p class="price">$349.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 40 series"
+            data-price="1799"
+          >
+            <img src="images/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090" />
+
+            <div class="product-details">
+              <span class="category">RTX 40 Series</span>
+              <h3>NVIDIA GeForce RTX 4090</h3>
+
+              <div class="specifications">
+                <span>24GB GDDR6X</span>
+                <span>PCIe 4.0</span>
+              </div>
+
+              <p class="description">
+                High-end graphics performance for gaming and content creation.
+              </p>
+
+              <p class="price">$1,799.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 40 series"
+            data-price="999"
+          >
+            <img
+              src="images/rtx4080super.jpg"
+              alt="NVIDIA GeForce RTX 4080 Super"
+            />
+
+            <div class="product-details">
+              <span class="category">RTX 40 Series</span>
+              <h3>NVIDIA GeForce RTX 4080 Super</h3>
+
+              <div class="specifications">
+                <span>16GB GDDR6X</span>
+                <span>PCIe 4.0</span>
+              </div>
+
+              <p class="description">
+                Premium graphics performance for immersive 4K gaming.
+              </p>
+
+              <p class="price">$999.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 40 series"
+            data-price="799"
+          >
+            <img
+              src="images/rtx4070tisuper.jpg"
+              alt="MSI GeForce Graphics Card"
+            />
+
+            <div class="product-details">
+              <span class="category">RTX 40 Series</span>
+              <h3>NVIDIA GeForce RTX 4070 Ti Super</h3>
+
+              <div class="specifications">
+                <span>16GB GDDR6X</span>
+                <span>PCIe 4.0</span>
+              </div>
+
+              <p class="description">
+                High-performance graphics for demanding gaming systems.
+              </p>
+
+              <p class="price">$799.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="gpu graphics card 40 series"
+            data-price="399"
+          >
+            <img src="images/rtx4060ti.jpg" alt="NVIDIA GeForce RTX 4060 Ti" />
+
+            <div class="product-details">
+              <span class="category">RTX 40 Series</span>
+              <h3>NVIDIA GeForce RTX 4060 Ti</h3>
+
+              <div class="specifications">
+                <span>GDDR6</span>
+                <span>PCIe 4.0</span>
+              </div>
+
+              <p class="description">
+                Efficient graphics performance for everyday gaming.
+              </p>
+
+              <p class="price">$399.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="cpu processor amd ryzen am5"
+            data-price="549"
+          >
+            <img src="images/ryzen9800x3d.jpg" alt="AMD Ryzen 7 9800X3D" />
+
+            <div class="product-details">
+              <span class="category">Processor</span>
+              <h3>AMD Ryzen 7 9800X3D</h3>
+
+              <div class="specifications">
+                <span>8 Cores</span>
+                <span>16 Threads</span>
+                <span>AM5</span>
+              </div>
+
+              <p class="description">
+                High-performance gaming processor featuring AMD 3D V-Cache.
+              </p>
+
+              <p class="price">$549.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="cpu processor intel lga1700"
+            data-price="579"
+          >
+            <img src="images/i9-14900k.jpg" alt="Intel Core i9-14900K" />
+
+            <div class="product-details">
+              <span class="category">Processor</span>
+              <h3>Intel Core i9-14900K</h3>
+
+              <div class="specifications">
+                <span>24 Cores</span>
+                <span>32 Threads</span>
+                <span>LGA1700</span>
+              </div>
+
+              <p class="description">
+                Powerful desktop processor for gaming and heavy multitasking.
+              </p>
+
+              <p class="price">$579.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="cpu processor amd ryzen am5"
+            data-price="389"
+          >
+            <img src="images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
+
+            <div class="product-details">
+              <span class="category">Processor</span>
+              <h3>AMD Ryzen 7 7800X3D</h3>
+
+              <div class="specifications">
+                <span>8 Cores</span>
+                <span>16 Threads</span>
+                <span>AM5</span>
+              </div>
+
+              <p class="description">
+                Gaming-focused processor with AMD 3D V-Cache technology.
+              </p>
+
+              <p class="price">$389.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="motherboard asus am5 amd ddr5"
+            data-price="429"
+          >
+            <img src="images/asus-x670e.jpg" alt="ASUS ROG Strix X670E-E" />
+
+            <div class="product-details">
+              <span class="category">Motherboard</span>
+              <h3>ASUS ROG Strix X670E-E Gaming WiFi</h3>
+
+              <div class="specifications">
+                <span>AM5</span>
+                <span>DDR5</span>
+                <span>ATX</span>
+              </div>
+
+              <p class="description">
+                Premium motherboard for high-performance AMD Ryzen builds.
+              </p>
+
+              <p class="price">$429.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="motherboard msi am5 amd ddr5"
+            data-price="219"
+          >
+            <img src="images/msi-b650.jpg" alt="MSI MAG B650 Tomahawk WiFi" />
+
+            <div class="product-details">
+              <span class="category">Motherboard</span>
+              <h3>MSI MAG B650 Tomahawk WiFi</h3>
+
+              <div class="specifications">
+                <span>AM5</span>
+                <span>DDR5</span>
+                <span>ATX</span>
+              </div>
+
+              <p class="description">
+                Reliable motherboard for modern AMD gaming systems.
+              </p>
+
+              <p class="price">$219.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="motherboard gigabyte intel lga1700 ddr5"
+            data-price="259"
+          >
+            <img
+              src="images/gigabyte-z790.jpg"
+              alt="Gigabyte Z790 AORUS Elite AX"
+            />
+
+            <div class="product-details">
+              <span class="category">Motherboard</span>
+              <h3>Gigabyte Z790 AORUS Elite AX</h3>
+
+              <div class="specifications">
+                <span>LGA1700</span>
+                <span>DDR5</span>
+                <span>ATX</span>
+              </div>
+
+              <p class="description">
+                Performance motherboard for Intel desktop processors.
+              </p>
+
+              <p class="price">$259.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="motherboard asrock intel lga1700 ddr5"
+            data-price="149"
+          >
+            <img src="images/asrock-b760.jpg" alt="ASRock B760 Pro RS" />
+
+            <div class="product-details">
+              <span class="category">Motherboard</span>
+              <h3>ASRock B760 Pro RS</h3>
+
+              <div class="specifications">
+                <span>LGA1700</span>
+                <span>DDR5</span>
+                <span>ATX</span>
+              </div>
+
+              <p class="description">
+                Affordable motherboard for everyday Intel PC builds.
+              </p>
+
+              <p class="price">$149.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="ram memory corsair ddr5 32gb"
+            data-price="119"
+          >
+            <img
+              src="images/corsair-ddr5-32.jpg"
+              alt="Corsair Vengeance DDR5 32GB"
+            />
+
+            <div class="product-details">
+              <span class="category">Memory</span>
+              <h3>Corsair Vengeance DDR5 32GB</h3>
+
+              <div class="specifications">
+                <span>32GB</span>
+                <span>DDR5</span>
+                <span>2x16GB</span>
+              </div>
+
+              <p class="description">
+                High-speed desktop memory for gaming and multitasking.
+              </p>
+
+              <p class="price">$119.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="ram memory gskill g.skill ddr5 rgb 32gb"
+            data-price="139"
+          >
+            <img
+              src="images/gskill-trident-32.jpg"
+              alt="G.Skill Trident Z5 RGB 32GB"
+            />
+
+            <div class="product-details">
+              <span class="category">Memory</span>
+              <h3>G.Skill Trident Z5 RGB 32GB</h3>
+
+              <div class="specifications">
+                <span>32GB</span>
+                <span>DDR5</span>
+                <span>RGB</span>
+              </div>
+
+              <p class="description">
+                High-performance DDR5 memory with customizable RGB lighting.
+              </p>
+
+              <p class="price">$139.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-category="ram memory kingston ddr5 64gb"
+            data-price="229"
+          >
+            <img
+              src="images/kingston-fury-64.jpg"
+              alt="Kingston Fury Beast DDR5 64GB"
+            />
+
+            <div class="product-details">
+              <span class="category">Memory</span>
+              <h3>Kingston Fury Beast DDR5 64GB</h3>
+
+              <div class="specifications">
+                <span>64GB</span>
+                <span>DDR5</span>
+                <span>2x32GB</span>
+              </div>
+
+              <p class="description">
+                High-capacity memory for demanding workloads.
+              </p>
+
+              <p class="price">$229.00</p>
+              <button class="add-to-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="no-results" hidden>
+          <h2>No products found</h2>
+          <p>Try another search or product category.</p>
+          <button id="clear-search">Show All Products</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="cart-dialog">
+      <div class="dialog-header">
+        <h2>Your Shopping Cart</h2>
+        <button
+          id="close-cart"
+          class="close-button"
+          aria-label="Close shopping cart"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="discount-section">
+        <label for="discount-input"> Promotional Code </label>
+
+        <div class="discount-form">
+          <input
+            type="text"
+            id="discount-input"
+            placeholder="Enter promotional code"
+          />
+          <button id="apply-discount">Apply</button>
+        </div>
+
+        <p id="discount-message" aria-live="polite"></p>
+      </div>
+
+      <div class="cart-summary">
+        <p>
+          Subtotal:
+          <strong id="cart-subtotal">$0.00</strong>
+        </p>
+
+        <p>
+          Discount:
+          <strong id="cart-discount">$0.00</strong>
+        </p>
+
+        <h3>
+          Total:
+          <span id="cart-total">$0.00</span>
+        </h3>
+      </div>
+    </dialog>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2>PC Parts<span>Hub</span></h2>
+          <p>Build better. Game better.</p>
+        </div>
+
+        <div>
+          <h3>Shop Components</h3>
+          <a href="#products" data-filter="gpu">Graphics Cards</a>
+          <a href="#products" data-filter="cpu">Processors</a>
+          <a href="#products" data-filter="motherboard">Motherboards</a>
+          <a href="#products" data-filter="ram">Memory</a>
+        </div>
+
+        <div>
+          <h3>PC PartsHub</h3>
+          <p>Computer Hardware Marketplace</p>
+          <p>Academic demonstration storefront</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 PC PartsHub. Product prices are for demonstration purposes.
+      </div>
+    </footer>
+  </body>
+</html>
