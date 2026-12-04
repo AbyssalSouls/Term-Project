@@ -30,13 +30,13 @@
   </header>
 
   <nav class="navigation">
-    <button data-filter="" class="active">All Parts</button>
-    <button data-filter="gpu">Graphics Cards</button>
-    <button data-filter="50 series">RTX 50 Series</button>
-    <button data-filter="40 series">RTX 40 Series</button>
-    <button data-filter="cpu">Processors</button>
-    <button data-filter="motherboard">Motherboards</button>
-    <button data-filter="ram">RAM</button>
+    <a href="#products" data-filter="" class="active">All Parts</a>
+    <a href="#rtx5090" data-filter="gpu">Graphics Cards</a>
+    <a href="#rtx5090" data-filter="50 series">RTX 50 Series</a>
+    <a href="#rtx4090" data-filter="40 series">RTX 40 Series</a>
+    <a href="#ryzen9800x3d" data-filter="cpu">Processors</a>
+    <a href="#asus-x670e" data-filter="motherboard">Motherboards</a>
+    <a href="#corsair-ddr5-32" data-filter="ram">RAM</a>
     <a href="#promotions">Deals</a>
   </nav>
 
@@ -87,29 +87,29 @@
       <h2>Shop by Component</h2>
 
       <div class="component-grid">
-        <button class="component-card" data-filter="gpu">
+        <a class="component-card" href="#rtx5090" data-filter="gpu">
           <img src="styles/images/rtx4090.jpg" alt="Graphics Cards" />
           <h3>Graphics Cards</h3>
           <p>High-performance GPUs for gaming and creative work.</p>
-        </button>
+        </a>
 
-        <button class="component-card" data-filter="cpu">
+        <a class="component-card" href="#ryzen9800x3d" data-filter="cpu">
           <img src="styles/images/i9-14900k.jpg" alt="Processors" />
           <h3>Processors</h3>
           <p>Powerful CPUs for gaming, streaming and productivity.</p>
-        </button>
+        </a>
 
-        <button class="component-card" data-filter="ram">
+        <a class="component-card" href="#corsair-ddr5-32" data-filter="ram">
           <img src="styles/images/corsair-ddr5-32.jpg" alt="Memory" />
           <h3>Memory</h3>
           <p>High-speed DDR5 memory for your next build.</p>
-        </button>
+        </a>
 
-        <button class="component-card" data-filter="motherboard">
+        <a class="component-card" href="#asus-x670e" data-filter="motherboard">
           <img src="styles/images/asus-x670e.jpg" alt="Motherboards" />
           <h3>Motherboards</h3>
           <p>Reliable foundations for every PC build.</p>
-        </button>
+        </a>
       </div>
     </section>
 
@@ -120,7 +120,7 @@
       </div>
 
       <div class="product-grid">
-        <article class="product-card" data-id="rtx5090" data-category="gpu graphics card 50 series" data-price="1999">
+        <article id="rtx5090" class="product-card" data-id="rtx5090" data-category="gpu graphics card 50 series" data-price="1999">
           <a href="product.html?id=rtx5090" class="product-image-link">
             <img src="styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
           </a>
@@ -287,7 +287,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-id="rtx4090" data-category="gpu graphics card 40 series" data-price="1799">
+        <article id="rtx4090" class="product-card" data-id="rtx4090" data-category="gpu graphics card 40 series" data-price="1799">
           <a href="product.html?id=rtx4090" class="product-image-link">
             <img src="styles/images/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090" />
           </a>
@@ -401,7 +401,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-id="ryzen9800x3d" data-category="cpu processor amd ryzen am5"
+        <article id="ryzen9800x3d" class="product-card" data-id="ryzen9800x3d" data-category="cpu processor amd ryzen am5"
           data-price="549">
           <a href="product.html?id=ryzen9800x3d" class="product-image-link">
             <img src="styles/images/ryzen9800x3d.jpg" alt="AMD Ryzen 7 9800X3D" />
@@ -487,7 +487,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-id="asus-x670e" data-category="motherboard asus amd am5 ddr5"
+        <article id="asus-x670e" class="product-card" data-id="asus-x670e" data-category="motherboard asus amd am5 ddr5"
           data-price="429">
           <a href="product.html?id=asus-x670e" class="product-image-link">
             <img src="styles/images/asus-x670e.jpg" alt="ASUS ROG Strix X670E-E" />
@@ -608,7 +608,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-id="corsair-ddr5-32" data-category="ram memory corsair ddr5 32gb"
+        <article id="corsair-ddr5-32" class="product-card" data-id="corsair-ddr5-32" data-category="ram memory corsair ddr5 32gb"
           data-price="119">
           <a href="product.html?id=corsair-ddr5-32" class="product-image-link">
             <img src="styles/images/corsair-ddr5-32.jpg" alt="Corsair Vengeance DDR5 32GB" />
