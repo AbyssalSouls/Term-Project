@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -33,67 +34,78 @@
   </header>
 
   <nav class="navigation">
-    <a href="index.html">All Parts</a>
+    <a href="storefrontPage.html">All Parts</a>
 
-    <a href="index.html?category=gpu">Graphics Cards</a>
+    <a href="storefrontPage.html?category=gpu">Graphics Cards</a>
 
-    <a href="index.html?category=50%20series">RTX 50 Series</a>
+    <a href="storefrontPage.html?category=50%20series">RTX 50 Series</a>
 
-    <a href="index.html?category=40%20series">RTX 40 Series</a>
+    <a href="storefrontPage.html?category=40%20series">RTX 40 Series</a>
 
-    <a href="index.html?category=cpu">Processors</a>
+    <a href="storefrontPage.html?category=cpu">Processors</a>
 
-    <a href="index.html?category=motherboard">Motherboards</a>
+    <a href="storefrontPage.html?category=motherboard">Motherboards</a>
 
-    <a href="index.html?category=ram">RAM</a>
+    <a href="storefrontPage.html?category=ram">RAM</a>
 
-    <a href="index.html#promotions">Deals</a>
+    <a href="storefrontPage.html#promotions">Deals</a>
   </nav>
 
   <div class="promo-ribbon">Promotional Sale use code CSC to save 15%</div>
 
   <main class="product-page">
     <div class="breadcrumb">
-      <a href="index.html">Home</a>
+      <a href="storefrontPage.html">Home</a>
 
       <span>/</span>
 
-      <a href="index.html" id="breadcrumb-category"> Products </a>
+      <a href="storefrontPage.html?category=gpu" id="breadcrumb-category">
+        Graphics Cards
+      </a>
 
       <span>/</span>
 
-      <span id="breadcrumb-product"></span>
+      <span id="breadcrumb-product">NVIDIA GeForce RTX 5090</span>
     </div>
 
-    <section id="product-content" hidden>
+    <section id="product-content">
       <div class="product-overview">
         <div class="product-gallery">
           <button id="open-image" class="image-button" aria-label="Enlarge product image">
-            <img id="main-product-image" alt="" />
+            <img id="main-product-image"
+              src="styles/images/rtx5090.jpg"
+              alt="NVIDIA GeForce RTX 5090" />
           </button>
 
           <p class="image-instruction">Click image to enlarge</p>
         </div>
 
         <div class="product-information">
-          <span id="product-series" class="product-series"></span>
+          <span id="product-series" class="product-series">
+            RTX 50 Series
+          </span>
 
-          <h1 id="product-name"></h1>
+          <h1 id="product-name">NVIDIA GeForce RTX 5090</h1>
 
-          <p id="product-category" class="product-category"></p>
+          <p id="product-category" class="product-category">
+            Graphics Card
+          </p>
 
           <div class="product-price-section">
-            <p id="product-price" class="detail-price"></p>
+            <p id="product-price" class="detail-price">$1,999.00</p>
 
             <p class="discount-price">
               With code CSC:
-              <strong id="sale-price"></strong>
+              <strong id="sale-price">$1,699.15</strong>
             </p>
 
-            <p id="product-savings"></p>
+            <p id="product-savings">You save $299.85</p>
           </div>
 
-          <p id="product-description"></p>
+          <p id="product-description">
+            Flagship graphics performance for high-end gaming and creative
+            workloads.
+          </p>
 
           <div class="purchase-section">
             <label for="quantity">Quantity</label>
@@ -114,14 +126,14 @@
               Add to Cart
             </button>
 
-            <a href="index.html?cart=open" class="view-cart-button">
+            <a href="paymentPage.html" class="view-cart-button">
               View Shopping Cart
             </a>
 
             <p id="cart-message" aria-live="polite"></p>
           </div>
 
-          <a href="index.html" class="continue-shopping">
+          <a href="storefrontPage.html" class="continue-shopping">
             &larr; Continue Shopping
           </a>
         </div>
@@ -130,25 +142,130 @@
       <section class="details-section">
         <h2>Product Overview</h2>
 
-        <p id="full-description"></p>
+        <p id="full-description">
+          The NVIDIA GeForce RTX 5090 is a flagship graphics card designed
+          for high-performance gaming and demanding creative workloads.
+          Featuring 32GB of GDDR7 memory and PCIe 5.0 support, it is designed
+          for high-end desktop PC builds.
+        </p>
 
         <h2>Key Features</h2>
 
-        <ul id="product-features"></ul>
+        <ul id="product-features">
+          <li>32GB GDDR7 graphics memory</li>
+          <li>PCIe 5.0 support</li>
+          <li>Advanced ray tracing capabilities</li>
+          <li>High-performance 4K gaming</li>
+          <li>Designed for demanding creative workloads</li>
+        </ul>
       </section>
 
       <section class="details-section">
         <h2>Technical Specifications</h2>
 
         <table class="specification-table">
-          <tbody id="specification-body"></tbody>
+          <tbody id="specification-body">
+            <tr>
+              <th>Manufacturer</th>
+              <td>NVIDIA</td>
+            </tr>
+
+            <tr>
+              <th>Model</th>
+              <td>GeForce RTX 5090</td>
+            </tr>
+
+            <tr>
+              <th>Series</th>
+              <td>RTX 50 Series</td>
+            </tr>
+
+            <tr>
+              <th>Memory Capacity</th>
+              <td>32GB</td>
+            </tr>
+
+            <tr>
+              <th>Memory Type</th>
+              <td>GDDR7</td>
+            </tr>
+
+            <tr>
+              <th>Interface</th>
+              <td>PCIe 5.0</td>
+            </tr>
+
+            <tr>
+              <th>Architecture</th>
+              <td>NVIDIA Blackwell</td>
+            </tr>
+          </tbody>
         </table>
       </section>
 
       <section class="related-section">
         <h2>You May Also Like</h2>
 
-        <div class="related-grid" id="related-products"></div>
+        <div class="related-grid" id="related-products">
+
+          <article class="product-card">
+            <a href="product.html?id=rtx5080" class="product-image-link">
+              <img src="styles/images/rtx5080.jpg"
+                alt="NVIDIA GeForce RTX 5080" />
+            </a>
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+
+              <h3>
+                <a href="product.html?id=rtx5080">
+                  NVIDIA GeForce RTX 5080
+                </a>
+              </h3>
+
+              <p class="price">$1,199.00</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <a href="product.html?id=rtx5070ti" class="product-image-link">
+              <img src="styles/images/rtx5070ti.jpg"
+                alt="NVIDIA GeForce RTX 5070 Ti" />
+            </a>
+
+            <div class="product-details">
+              <span class="category">RTX 50 Series</span>
+
+              <h3>
+                <a href="product.html?id=rtx5070ti">
+                  NVIDIA GeForce RTX 5070 Ti
+                </a>
+              </h3>
+
+              <p class="price">$899.00</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <a href="product.html?id=rtx4090" class="product-image-link">
+              <img src="styles/images/rtx4090.jpg"
+                alt="NVIDIA GeForce RTX 4090" />
+            </a>
+
+            <div class="product-details">
+              <span class="category">RTX 40 Series</span>
+
+              <h3>
+                <a href="product.html?id=rtx4090">
+                  NVIDIA GeForce RTX 4090
+                </a>
+              </h3>
+
+              <p class="price">$1,799.00</p>
+            </div>
+          </article>
+
+        </div>
       </section>
     </section>
 
@@ -157,7 +274,9 @@
 
       <p>The product you are looking for could not be located.</p>
 
-      <a href="index.html" class="shop-button"> Return to Store </a>
+      <a href="storefrontPage.html" class="shop-button">
+        Return to Store
+      </a>
     </section>
   </main>
 
@@ -166,7 +285,9 @@
       &times;
     </button>
 
-    <img id="enlarged-image" alt="" />
+    <img id="enlarged-image"
+      src="styles/images/rtx5090.jpg"
+      alt="NVIDIA GeForce RTX 5090" />
   </dialog>
 
   <footer class="page-footer">
