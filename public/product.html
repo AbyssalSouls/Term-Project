@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Product Details | PC PartsHub</title>
+
+    <link rel="stylesheet" href="storefront.css" />
+
+    <script src="script.js" defer></script>
+    <script src="product.js" defer></script>
+  </head>
+
+  <body>
+    <header class="main-header">
+      <a href="index.html" class="brand-name"> PC Parts<span>Hub</span> </a>
+
+      <form class="search-bar" action="index.html">
+        <input
+          type="search"
+          name="search"
+          placeholder="Search GPUs, CPUs, RAM, motherboards..."
+          aria-label="Search products"
+        />
+
+        <button type="submit">Search</button>
+      </form>
+
+      <a href="index.html?cart=open" class="cart-button">
+        Cart (<span id="cart-count">0</span>)
+      </a>
+    </header>
+
+    <nav class="navigation">
+      <a href="index.html">All Parts</a>
+
+      <a href="index.html?category=gpu">Graphics Cards</a>
+
+      <a href="index.html?category=50%20series">RTX 50 Series</a>
+
+      <a href="index.html?category=40%20series">RTX 40 Series</a>
+
+      <a href="index.html?category=cpu">Processors</a>
+
+      <a href="index.html?category=motherboard">Motherboards</a>
+
+      <a href="index.html?category=ram">RAM</a>
+
+      <a href="index.html#promotions">Deals</a>
+    </nav>
+
+    <div class="promo-ribbon">Promotional Sale use code CSC to save 15%</div>
+
+    <main class="product-page">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+
+        <span>/</span>
+
+        <a href="index.html" id="breadcrumb-category"> Products </a>
+
+        <span>/</span>
+
+        <span id="breadcrumb-product"></span>
+      </div>
+
+      <section id="product-content" hidden>
+        <div class="product-overview">
+          <div class="product-gallery">
+            <button
+              id="open-image"
+              class="image-button"
+              aria-label="Enlarge product image"
+            >
+              <img id="main-product-image" alt="" />
+            </button>
+
+            <p class="image-instruction">Click image to enlarge</p>
+          </div>
+
+          <div class="product-information">
+            <span id="product-series" class="product-series"></span>
+
+            <h1 id="product-name"></h1>
+
+            <p id="product-category" class="product-category"></p>
+
+            <div class="product-price-section">
+              <p id="product-price" class="detail-price"></p>
+
+              <p class="discount-price">
+                With code CSC:
+                <strong id="sale-price"></strong>
+              </p>
+
+              <p id="product-savings"></p>
+            </div>
+
+            <p id="product-description"></p>
+
+            <div class="purchase-section">
+              <label for="quantity">Quantity</label>
+
+              <div class="quantity-selector">
+                <button id="decrease-quantity" aria-label="Decrease quantity">
+                  -
+                </button>
+
+                <input
+                  type="number"
+                  id="quantity"
+                  min="1"
+                  max="10"
+                  value="1"
+                  aria-label="Product quantity"
+                />
+
+                <button id="increase-quantity" aria-label="Increase quantity">
+                  +
+                </button>
+              </div>
+
+              <button id="add-product-to-cart" class="purchase-button">
+                Add to Cart
+              </button>
+
+              <a href="index.html?cart=open" class="view-cart-button">
+                View Shopping Cart
+              </a>
+
+              <p id="cart-message" aria-live="polite"></p>
+            </div>
+
+            <a href="index.html" class="continue-shopping">
+              &larr; Continue Shopping
+            </a>
+          </div>
+        </div>
+
+        <section class="details-section">
+          <h2>Product Overview</h2>
+
+          <p id="full-description"></p>
+
+          <h2>Key Features</h2>
+
+          <ul id="product-features"></ul>
+        </section>
+
+        <section class="details-section">
+          <h2>Technical Specifications</h2>
+
+          <table class="specification-table">
+            <tbody id="specification-body"></tbody>
+          </table>
+        </section>
+
+        <section class="related-section">
+          <h2>You May Also Like</h2>
+
+          <div class="related-grid" id="related-products"></div>
+        </section>
+      </section>
+
+      <section id="product-not-found" hidden>
+        <h1>Product not found</h1>
+
+        <p>The product you are looking for could not be located.</p>
+
+        <a href="index.html" class="shop-button"> Return to Store </a>
+      </section>
+    </main>
+
+    <dialog id="image-dialog">
+      <button
+        id="close-image"
+        class="close-button"
+        aria-label="Close enlarged image"
+      >
+        &times;
+      </button>
+
+      <img id="enlarged-image" alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2>PC Parts<span>Hub</span></h2>
+          <p>Build better. Game better.</p>
+        </div>
+
+        <div>
+          <h3>Shop Components</h3>
+
+          <a href="index.html?category=gpu">Graphics Cards</a>
+
+          <a href="index.html?category=cpu">Processors</a>
+
+          <a href="index.html?category=motherboard">Motherboards</a>
+
+          <a href="index.html?category=ram">Memory</a>
+        </div>
+
+        <div>
+          <h3>PC PartsHub</h3>
+
+          <p>Computer Hardware Marketplace</p>
+
+          <p>Academic demonstration storefront</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 PC PartsHub. Product prices are for demonstration purposes.
+      </div>
+    </footer>
+  </body>
+</html>
