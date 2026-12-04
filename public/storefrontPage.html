@@ -4,51 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PC PartsHub</title>
-    <link rel="stylesheet" href="styles/site.css" />
-    <link rel="stylesheet" href="styles/storefront.css" />
+    <link rel="stylesheet" href="storefront.css" />
     <script src="script.js" defer></script>
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="brand" href="storefrontPage.html"><span class="brand-icon">▣</span>PCParts<span>Hub</span></a>
-        <div class="primary-links">
-          <a href="storefrontPage.html" aria-current="page">Home</a>
-          <a href="storefrontPage.html">Products</a>
-          <a href="aboutPage.html">About</a>
-          <a href="faqPage.html">FAQ</a>
-        </div>
-        <a class="nav-action" href="userAccount.html">♙ Profile</a>
-        <form class="search-box" action="storefrontPage.html" method="get" role="search">
-          <input type="search" name="search" placeholder="Search PC parts..." aria-label="Search PC parts" />
-          <button type="submit" aria-label="Search">⌕</button>
-        </form>
-        <a class="nav-action" href="paymentPage.html" aria-label="Shopping cart">🛒 <span class="cart-count">0</span></a>
-      </nav>
-    </header>
-
     <header class="main-header">
+      <a href="index.html" class="brand-name"> PC Parts<span>Hub</span> </a>
+
       <form class="search-bar" id="search-form">
         <input
           type="search"
           id="search"
-          aria-label="Search products"
           placeholder="Search GPUs, CPUs, RAM, motherboards..."
+          aria-label="Search products"
         />
         <button type="submit">Search</button>
       </form>
 
-      <div class="header-actions">
-        <div class="account">
-          <small>Welcome to</small>
-          <strong>PC PartsHub</strong>
-        </div>
-
-        <button class="cart-button" id="cart-button">
-          Cart (<span id="cart-count">0</span>)
-        </button>
-      </div>
+      <button class="cart-button" id="cart-button">
+        Cart (<span id="cart-count">0</span>)
+      </button>
     </header>
 
     <nav class="navigation">
@@ -63,44 +39,46 @@
     </nav>
 
     <section class="promos" id="promotions">
-      <div class="promo-ribbon">Promotional Sale use code SFSU to save 15%</div>
+      <div class="promo-ribbon">Promotional Sale use code CSC to save 15%</div>
 
       <div class="promo-layout">
         <div class="promo-content">
           <span class="promo-label"> THE PC PARTSHUB SALE </span>
 
-          <h1>
-            BUILD YOUR OWN PC.<br />
-            WITH OUR HELP.
-          </h1>
+          <h1>MORE POWER.<br />LESS COST.</h1>
 
           <h2 class="discount-title">15% OFF</h2>
+
+          <p>
+            Upgrade your build with our selection of graphics cards, processors,
+            motherboards and high-performance memory.
+          </p>
 
           <div class="promo-actions">
             <a href="#products" class="shop-button"> Shop PC Parts &rarr; </a>
 
-            <button class="copy-code" id="copy-code">CODE: SFSU</button>
+            <button class="copy-code" id="copy-code">CODE: CSC</button>
           </div>
         </div>
 
         <div class="promo-inventory">
-          <div class="hero-gpu">
-            <img src="styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
+          <a class="hero-gpu" href="product.html?id=rtx5090">
+            <img src="images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
             <span>GeForce RTX 5090</span>
-          </div>
+          </a>
 
-          <div class="hero-cpu">
-            <img src="styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
+          <a class="hero-cpu" href="product.html?id=ryzen7800x3d">
+            <img src="images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
             <span>AMD Ryzen 7</span>
-          </div>
+          </a>
 
-          <div class="hero-ram">
+          <a class="hero-ram" href="product.html?id=gskill-trident-32">
             <img
-              src="styles/images/gskill-trident-32.jpg"
-              alt="G.Skill Trident Z5 RGB DDR5"
+              src="images/gskill-trident-32.jpg"
+              alt="G.Skill Trident Z5 RGB"
             />
             <span>DDR5 Memory</span>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -111,25 +89,25 @@
 
         <div class="component-grid">
           <button class="component-card" data-filter="gpu">
-            <img src="styles/images/rtx4090.jpg" alt="Graphics Cards" />
+            <img src="images/rtx4090.jpg" alt="Graphics Cards" />
             <h3>Graphics Cards</h3>
             <p>High-performance GPUs for gaming and creative work.</p>
           </button>
 
           <button class="component-card" data-filter="cpu">
-            <img src="styles/images/i9-14900k.jpg" alt="Processors" />
+            <img src="images/i9-14900k.jpg" alt="Processors" />
             <h3>Processors</h3>
             <p>Powerful CPUs for gaming, streaming and productivity.</p>
           </button>
 
           <button class="component-card" data-filter="ram">
-            <img src="styles/images/corsair-ddr5-32.jpg" alt="RAM" />
+            <img src="images/corsair-ddr5-32.jpg" alt="Memory" />
             <h3>Memory</h3>
             <p>High-speed DDR5 memory for your next build.</p>
           </button>
 
           <button class="component-card" data-filter="motherboard">
-            <img src="styles/images/asus-x670e.jpg" alt="Motherboards" />
+            <img src="images/asus-x670e.jpg" alt="Motherboards" />
             <h3>Motherboards</h3>
             <p>Reliable foundations for every PC build.</p>
           </button>
@@ -145,14 +123,20 @@
         <div class="product-grid">
           <article
             class="product-card"
+            data-id="rtx5090"
             data-category="gpu graphics card 50 series"
             data-price="1999"
           >
-            <img src="styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
+            <a href="product.html?id=rtx5090" class="product-image-link">
+              <img src="images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090" />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5090</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5090"> NVIDIA GeForce RTX 5090 </a>
+              </h3>
 
               <div class="specifications">
                 <span>32GB GDDR7</span>
@@ -165,20 +149,27 @@
               </p>
 
               <p class="price">$1,999.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx5080"
             data-category="gpu graphics card 50 series"
             data-price="1199"
           >
-            <img src="styles/images/rtx5080.jpg" alt="NVIDIA GeForce RTX 5080" />
+            <a href="product.html?id=rtx5080" class="product-image-link">
+              <img src="images/rtx5080.jpg" alt="NVIDIA GeForce RTX 5080" />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5080</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5080"> NVIDIA GeForce RTX 5080 </a>
+              </h3>
 
               <div class="specifications">
                 <span>16GB GDDR7</span>
@@ -190,20 +181,32 @@
               </p>
 
               <p class="price">$1,199.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx5070ti"
             data-category="gpu graphics card 50 series"
             data-price="899"
           >
-            <img src="styles/images/rtx5070ti.jpg" alt="NVIDIA GeForce RTX 5070 Ti" />
+            <a href="product.html?id=rtx5070ti" class="product-image-link">
+              <img
+                src="images/rtx5070ti.jpg"
+                alt="NVIDIA GeForce RTX 5070 Ti"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5070 Ti</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5070ti">
+                  NVIDIA GeForce RTX 5070 Ti
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>16GB GDDR7</span>
@@ -215,20 +218,27 @@
               </p>
 
               <p class="price">$899.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx5070"
             data-category="gpu graphics card 50 series"
             data-price="699"
           >
-            <img src="styles/images/rtx5070.jpg" alt="NVIDIA GeForce RTX 5070" />
+            <a href="product.html?id=rtx5070" class="product-image-link">
+              <img src="images/rtx5070.jpg" alt="NVIDIA GeForce RTX 5070" />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5070</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5070"> NVIDIA GeForce RTX 5070 </a>
+              </h3>
 
               <div class="specifications">
                 <span>12GB GDDR7</span>
@@ -240,20 +250,32 @@
               </p>
 
               <p class="price">$699.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx5060ti"
             data-category="gpu graphics card 50 series"
             data-price="499"
           >
-            <img src="styles/images/rtx5060ti.jpg" alt="NVIDIA GeForce RTX 5060 Ti" />
+            <a href="product.html?id=rtx5060ti" class="product-image-link">
+              <img
+                src="images/rtx5060ti.jpg"
+                alt="NVIDIA GeForce RTX 5060 Ti"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5060 Ti</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5060ti">
+                  NVIDIA GeForce RTX 5060 Ti
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>GDDR7</span>
@@ -265,20 +287,27 @@
               </p>
 
               <p class="price">$499.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx5060"
             data-category="gpu graphics card 50 series"
             data-price="349"
           >
-            <img src="styles/images/rtx5060.jpg" alt="NVIDIA GeForce RTX 5060" />
+            <a href="product.html?id=rtx5060" class="product-image-link">
+              <img src="images/rtx5060.jpg" alt="NVIDIA GeForce RTX 5060" />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 50 Series</span>
-              <h3>NVIDIA GeForce RTX 5060</h3>
+
+              <h3>
+                <a href="product.html?id=rtx5060"> NVIDIA GeForce RTX 5060 </a>
+              </h3>
 
               <div class="specifications">
                 <span>8GB GDDR7</span>
@@ -290,20 +319,27 @@
               </p>
 
               <p class="price">$349.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx4090"
             data-category="gpu graphics card 40 series"
             data-price="1799"
           >
-            <img src="styles/images/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090" />
+            <a href="product.html?id=rtx4090" class="product-image-link">
+              <img src="images/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090" />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 40 Series</span>
-              <h3>NVIDIA GeForce RTX 4090</h3>
+
+              <h3>
+                <a href="product.html?id=rtx4090"> NVIDIA GeForce RTX 4090 </a>
+              </h3>
 
               <div class="specifications">
                 <span>24GB GDDR6X</span>
@@ -315,23 +351,32 @@
               </p>
 
               <p class="price">$1,799.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx4080super"
             data-category="gpu graphics card 40 series"
             data-price="999"
           >
-            <img
-              src="styles/images/rtx4080super.jpg"
-              alt="NVIDIA GeForce RTX 4080 Super"
-            />
+            <a href="product.html?id=rtx4080super" class="product-image-link">
+              <img
+                src="images/rtx4080super.jpg"
+                alt="NVIDIA GeForce RTX 4080 Super"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 40 Series</span>
-              <h3>NVIDIA GeForce RTX 4080 Super</h3>
+
+              <h3>
+                <a href="product.html?id=rtx4080super">
+                  NVIDIA GeForce RTX 4080 Super
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>16GB GDDR6X</span>
@@ -343,23 +388,32 @@
               </p>
 
               <p class="price">$999.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx4070tisuper"
             data-category="gpu graphics card 40 series"
             data-price="799"
           >
-            <img
-              src="styles/images/rtx4070tisuper.jpg"
-              alt="MSI GeForce Graphics Card"
-            />
+            <a href="product.html?id=rtx4070tisuper" class="product-image-link">
+              <img
+                src="images/rtx4070tisuper.jpg"
+                alt="NVIDIA GeForce RTX 4070 Ti Super"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 40 Series</span>
-              <h3>NVIDIA GeForce RTX 4070 Ti Super</h3>
+
+              <h3>
+                <a href="product.html?id=rtx4070tisuper">
+                  NVIDIA GeForce RTX 4070 Ti Super
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>16GB GDDR6X</span>
@@ -371,20 +425,32 @@
               </p>
 
               <p class="price">$799.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="rtx4060ti"
             data-category="gpu graphics card 40 series"
             data-price="399"
           >
-            <img src="styles/images/rtx4060ti.jpg" alt="NVIDIA GeForce RTX 4060 Ti" />
+            <a href="product.html?id=rtx4060ti" class="product-image-link">
+              <img
+                src="images/rtx4060ti.jpg"
+                alt="NVIDIA GeForce RTX 4060 Ti"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">RTX 40 Series</span>
-              <h3>NVIDIA GeForce RTX 4060 Ti</h3>
+
+              <h3>
+                <a href="product.html?id=rtx4060ti">
+                  NVIDIA GeForce RTX 4060 Ti
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>GDDR6</span>
@@ -396,20 +462,27 @@
               </p>
 
               <p class="price">$399.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="ryzen9800x3d"
             data-category="cpu processor amd ryzen am5"
             data-price="549"
           >
-            <img src="styles/images/ryzen9800x3d.jpg" alt="AMD Ryzen 7 9800X3D" />
+            <a href="product.html?id=ryzen9800x3d" class="product-image-link">
+              <img src="images/ryzen9800x3d.jpg" alt="AMD Ryzen 7 9800X3D" />
+            </a>
 
             <div class="product-details">
               <span class="category">Processor</span>
-              <h3>AMD Ryzen 7 9800X3D</h3>
+
+              <h3>
+                <a href="product.html?id=ryzen9800x3d"> AMD Ryzen 7 9800X3D </a>
+              </h3>
 
               <div class="specifications">
                 <span>8 Cores</span>
@@ -422,20 +495,27 @@
               </p>
 
               <p class="price">$549.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="i9-14900k"
             data-category="cpu processor intel lga1700"
             data-price="579"
           >
-            <img src="styles/images/i9-14900k.jpg" alt="Intel Core i9-14900K" />
+            <a href="product.html?id=i9-14900k" class="product-image-link">
+              <img src="images/i9-14900k.jpg" alt="Intel Core i9-14900K" />
+            </a>
 
             <div class="product-details">
               <span class="category">Processor</span>
-              <h3>Intel Core i9-14900K</h3>
+
+              <h3>
+                <a href="product.html?id=i9-14900k"> Intel Core i9-14900K </a>
+              </h3>
 
               <div class="specifications">
                 <span>24 Cores</span>
@@ -448,20 +528,27 @@
               </p>
 
               <p class="price">$579.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="ryzen7800x3d"
             data-category="cpu processor amd ryzen am5"
             data-price="389"
           >
-            <img src="styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
+            <a href="product.html?id=ryzen7800x3d" class="product-image-link">
+              <img src="images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D" />
+            </a>
 
             <div class="product-details">
               <span class="category">Processor</span>
-              <h3>AMD Ryzen 7 7800X3D</h3>
+
+              <h3>
+                <a href="product.html?id=ryzen7800x3d"> AMD Ryzen 7 7800X3D </a>
+              </h3>
 
               <div class="specifications">
                 <span>8 Cores</span>
@@ -474,20 +561,29 @@
               </p>
 
               <p class="price">$389.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
-            data-category="motherboard asus am5 amd ddr5"
+            data-id="asus-x670e"
+            data-category="motherboard asus amd am5 ddr5"
             data-price="429"
           >
-            <img src="styles/images/asus-x670e.jpg" alt="ASUS ROG Strix X670E-E" />
+            <a href="product.html?id=asus-x670e" class="product-image-link">
+              <img src="images/asus-x670e.jpg" alt="ASUS ROG Strix X670E-E" />
+            </a>
 
             <div class="product-details">
               <span class="category">Motherboard</span>
-              <h3>ASUS ROG Strix X670E-E Gaming WiFi</h3>
+
+              <h3>
+                <a href="product.html?id=asus-x670e">
+                  ASUS ROG Strix X670E-E Gaming WiFi
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>AM5</span>
@@ -500,20 +596,29 @@
               </p>
 
               <p class="price">$429.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
-            data-category="motherboard msi am5 amd ddr5"
+            data-id="msi-b650"
+            data-category="motherboard msi amd am5 ddr5"
             data-price="219"
           >
-            <img src="styles/images/msi-b650.jpg" alt="MSI MAG B650 Tomahawk WiFi" />
+            <a href="product.html?id=msi-b650" class="product-image-link">
+              <img src="images/msi-b650.jpg" alt="MSI MAG B650 Tomahawk WiFi" />
+            </a>
 
             <div class="product-details">
               <span class="category">Motherboard</span>
-              <h3>MSI MAG B650 Tomahawk WiFi</h3>
+
+              <h3>
+                <a href="product.html?id=msi-b650">
+                  MSI MAG B650 Tomahawk WiFi
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>AM5</span>
@@ -526,23 +631,32 @@
               </p>
 
               <p class="price">$219.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="gigabyte-z790"
             data-category="motherboard gigabyte intel lga1700 ddr5"
             data-price="259"
           >
-            <img
-              src="styles/images/gigabyte-z790.jpg"
-              alt="Gigabyte Z790 AORUS Elite AX"
-            />
+            <a href="product.html?id=gigabyte-z790" class="product-image-link">
+              <img
+                src="images/gigabyte-z790.jpg"
+                alt="Gigabyte Z790 AORUS Elite AX"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">Motherboard</span>
-              <h3>Gigabyte Z790 AORUS Elite AX</h3>
+
+              <h3>
+                <a href="product.html?id=gigabyte-z790">
+                  Gigabyte Z790 AORUS Elite AX
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>LGA1700</span>
@@ -555,20 +669,27 @@
               </p>
 
               <p class="price">$259.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="asrock-b760"
             data-category="motherboard asrock intel lga1700 ddr5"
             data-price="149"
           >
-            <img src="styles/images/asrock-b760.jpg" alt="ASRock B760 Pro RS" />
+            <a href="product.html?id=asrock-b760" class="product-image-link">
+              <img src="images/asrock-b760.jpg" alt="ASRock B760 Pro RS" />
+            </a>
 
             <div class="product-details">
               <span class="category">Motherboard</span>
-              <h3>ASRock B760 Pro RS</h3>
+
+              <h3>
+                <a href="product.html?id=asrock-b760"> ASRock B760 Pro RS </a>
+              </h3>
 
               <div class="specifications">
                 <span>LGA1700</span>
@@ -581,23 +702,35 @@
               </p>
 
               <p class="price">$149.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="corsair-ddr5-32"
             data-category="ram memory corsair ddr5 32gb"
             data-price="119"
           >
-            <img
-              src="styles/images/corsair-ddr5-32.jpg"
-              alt="Corsair Vengeance DDR5 32GB"
-            />
+            <a
+              href="product.html?id=corsair-ddr5-32"
+              class="product-image-link"
+            >
+              <img
+                src="images/corsair-ddr5-32.jpg"
+                alt="Corsair Vengeance DDR5 32GB"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">Memory</span>
-              <h3>Corsair Vengeance DDR5 32GB</h3>
+
+              <h3>
+                <a href="product.html?id=corsair-ddr5-32">
+                  Corsair Vengeance DDR5 32GB
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>32GB</span>
@@ -610,23 +743,35 @@
               </p>
 
               <p class="price">$119.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="gskill-trident-32"
             data-category="ram memory gskill g.skill ddr5 rgb 32gb"
             data-price="139"
           >
-            <img
-              src="styles/images/gskill-trident-32.jpg"
-              alt="G.Skill Trident Z5 RGB 32GB"
-            />
+            <a
+              href="product.html?id=gskill-trident-32"
+              class="product-image-link"
+            >
+              <img
+                src="images/gskill-trident-32.jpg"
+                alt="G.Skill Trident Z5 RGB 32GB"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">Memory</span>
-              <h3>G.Skill Trident Z5 RGB 32GB</h3>
+
+              <h3>
+                <a href="product.html?id=gskill-trident-32">
+                  G.Skill Trident Z5 RGB 32GB
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>32GB</span>
@@ -639,23 +784,35 @@
               </p>
 
               <p class="price">$139.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
 
           <article
             class="product-card"
+            data-id="kingston-fury-64"
             data-category="ram memory kingston ddr5 64gb"
             data-price="229"
           >
-            <img
-              src="styles/images/kingston-fury-64.jpg"
-              alt="Kingston Fury Beast DDR5 64GB"
-            />
+            <a
+              href="product.html?id=kingston-fury-64"
+              class="product-image-link"
+            >
+              <img
+                src="images/kingston-fury-64.jpg"
+                alt="Kingston Fury Beast DDR5 64GB"
+              />
+            </a>
 
             <div class="product-details">
               <span class="category">Memory</span>
-              <h3>Kingston Fury Beast DDR5 64GB</h3>
+
+              <h3>
+                <a href="product.html?id=kingston-fury-64">
+                  Kingston Fury Beast DDR5 64GB
+                </a>
+              </h3>
 
               <div class="specifications">
                 <span>64GB</span>
@@ -668,6 +825,7 @@
               </p>
 
               <p class="price">$229.00</p>
+
               <button class="add-to-cart">Add to Cart</button>
             </div>
           </article>
@@ -696,7 +854,7 @@
       <div id="cart-items"></div>
 
       <div class="discount-section">
-        <label for="discount-input"> Promotional Code </label>
+        <label for="discount-input">Promotional Code</label>
 
         <div class="discount-form">
           <input
