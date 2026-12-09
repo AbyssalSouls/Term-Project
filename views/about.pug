@@ -1,0 +1,35 @@
+extends layout
+
+block styles
+  link(href="/styles/aboutPage.css" rel="stylesheet")
+
+block content
+  section.about-hero
+    .about-hero-content
+      h1 About PCPartsHub
+      p Your trusted source for PC parts and custom builds.
+
+  main.about-main
+    section.about-section
+      div
+        h2.section-heading Our Mission
+        p PCPartsHub helps shoppers find high-quality PC components at great prices. We make it easier to compare parts, understand important specifications, and build with confidence.
+      .feature-grid(aria-label="PCPartsHub features")
+        article.feature-card
+          span.feature-icon ▣
+          h3 Fast Shipping
+          p Get the parts you need delivered quickly.
+        article.feature-card
+          span.feature-icon ◇
+          h3 Quality Parts
+          p Shop components selected for reliable builds.
+        article.feature-card
+          span.feature-icon ◉
+          h3 Reliable Support
+          p Find clear information before you buy.
+
+    section.about-section
+      div
+        h2.section-heading Who We Are
+        p PCPartsHub is an online store for PC hardware, from graphics cards and processors to memory, storage, cooling, and complete custom builds. We are passionate about helping gamers, creators, and professionals choose the right parts for their next computer.
+      .build-visual(role="img" aria-label="Stylized custom gaming PC illustration")

@@ -1,0 +1,40 @@
+extends layout
+
+block styles
+  link(href="/styles/userAccount.css" rel="stylesheet")
+
+block content
+  main.profile-container
+    section.profile-header
+      .avatar-circle
+        p :D
+
+      .profile-info
+        h1.username= user.full_name
+
+        .bio-box
+          .bio-header
+            h2.bio-label BIO
+            a.edit-bio-btn(href="#")
+              img(src="/styles/images/pencil.svg" alt="Edit icon" height="20")
+          p.bio-text= user.bio
+
+    section.component-section
+      h2.section-title
+        | Saved Components 
+        img(src="/styles/images/heart.svg" alt="Heart icon" height="20")
+      .component-grid
+        a.component-card(href="#")
+          span RAM IMG
+        a.component-card(href="#")
+          span GPU IMG
+
+    section.component-section
+      h2.section-title
+        | Trending Components 
+        img(src="/styles/images/bolt.svg" alt="Bolt icon" height="20")
+      .component-grid
+        a.component-card(href="#")
+          span CPU IMG
+        a.component-card(href="#")
+          span MTHBRD IMG

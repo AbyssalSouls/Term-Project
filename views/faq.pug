@@ -1,0 +1,33 @@
+extends layout
+
+block styles
+  link(href="/styles/faqPage.css" rel="stylesheet")
+
+block content
+  section.faq-hero
+    .faq-hero-content
+      h1 Frequently Asked Questions
+      p Common questions about orders, shipping, returns, and our PC parts.
+
+  main.faq-main
+    p.faq-intro Select a question to view the answer. If you still need help, contact our support team.
+    section.faq-list(aria-label="Frequently asked questions")
+      details.faq-item(open)
+        summary How long does shipping take?
+        p.faq-answer Shipping usually takes 3–7 business days within the United States. Delivery estimates are shown during checkout.
+      details.faq-item
+        summary Can I return a product?
+        p.faq-answer Yes. Unused products can be returned within 30 days of delivery. Products should be returned with their original packaging and accessories.
+      details.faq-item
+        summary Do you offer warranties?
+        p.faq-answer Warranty coverage depends on the manufacturer and product. The warranty information for each component is listed on its product page.
+      details.faq-item
+        summary How do I track my order?
+        p.faq-answer After your order ships, we will send a tracking link to the email address used during checkout.
+      details.faq-item
+        summary Do you build custom PCs?
+        p.faq-answer Yes. PCPartsHub offers custom-build guidance and prebuilt options for gaming, creative work, and everyday productivity.
+
+    section.contact-card
+      h2 Still have questions?
+      p Contact PCPartsHub support and we will help you find the right answer for your build.

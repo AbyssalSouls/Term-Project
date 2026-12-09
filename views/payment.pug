@@ -1,0 +1,47 @@
+extends layout
+
+block styles
+  link(href="/styles/paymentPage.css" rel="stylesheet")
+
+block content
+  main.payment-container
+    form.checkout-form(action="/payment" method="post")
+      section.checkout-section
+        h2.section-heading Delivery Information
+        .section-box
+          .form-row.two-column
+            input(type="text" name="fullName" placeholder="Enter your name" required)
+            input(type="email" name="email" placeholder="Enter your email" required)
+          .form-row
+            input(type="text" name="address" placeholder="Enter your address" required)
+          .form-row.two-column
+            input(type="text" name="cityState" placeholder="Enter your city & state" required)
+            input(type="text" name="deliveryZip" placeholder="Enter your ZIP code" required)
+
+      section.checkout-section
+        h2.section-heading Payment Details
+        .section-box
+          .form-row
+            input(type="text" name="cardholderName" placeholder="Cardholder Name" required)
+          .form-row.card-row
+            input(type="text" name="cardNumber" placeholder="Card Number" required)
+            input(type="text" name="expDate" placeholder="EXP" required)
+            input(type="text" name="cvv" placeholder="CVV" required)
+          .form-row.zip-row
+            input(type="text" name="billingZip" placeholder="Enter ZIP code" required)
+
+      section.checkout-section
+        h2.section-heading Order Summary
+        .section-box
+          .summary-grid
+            a.component-card(href="#")
+              span GPU IMG
+            a.component-card(href="#")
+              span CPU IMG
+            a.component-card(href="#")
+              span MB IMG
+          p.order-total
+            | Total: 
+            span $$$
+
+      button.btn-confirm(type="submit") Confirm Order
