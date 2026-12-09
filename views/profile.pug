@@ -15,9 +15,16 @@ block content
         .bio-box
           .bio-header
             h2.bio-label BIO
-            a.edit-bio-btn(href="#")
+            button#edit-bio-btn.edit-bio-btn(type="button" aria-label="Edit bio")
               img(src="/styles/images/pencil.svg" alt="Edit icon" height="20")
-          p.bio-text= user.bio
+
+          p#bio-text.bio-text= user.bio
+
+          form#bio-form.bio-form(action="/profile/bio" method="post" hidden)
+            textarea(name="bio" rows="3" maxlength="300" required)= user.bio
+            .bio-actions
+              button.btn-save-bio(type="submit") Save
+              button#cancel-bio-btn.btn-cancel-bio(type="button") Cancel
 
     section.component-section
       h2.section-title
@@ -38,3 +45,22 @@ block content
           span CPU IMG
         a.component-card(href="#")
           span MTHBRD IMG
+
+  script.
+    const editBtn = document.getElementById('edit-bio-btn');
+    const cancelBtn = document.getElementById('cancel-bio-btn');
+    const bioText = document.getElementById('bio-text');
+    const bioForm = document.getElementById('bio-form');
+    const bioInput = bioForm.querySelector('textarea');
+
+    editBtn.addEventListener('click', () => {
+      bioText.hidden = true;
+      bioForm.hidden = false;
+      bioInput.focus();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      bioInput.value = bioText.textContent;
+      bioForm.hidden = true;
+      bioText.hidden = false;
+    });

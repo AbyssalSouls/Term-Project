@@ -158,6 +158,15 @@ app.post('/logout', (req, res) => {
   });
 });
 
+app.post('/profile/bio', requireLogin, (req, res) => {
+  const bio = (req.body.bio || '').trim();
+  users.updateBio(
+    req.session.userId,
+    bio || 'PC builder and hardware enthusiast.'
+  );
+  res.redirect('/profile');
+});
+
 app.post('/payment', (req, res) => {
   const fullName = (req.body.fullName || '').trim();
   const email = (req.body.email || '').trim().toLowerCase();

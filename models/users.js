@@ -31,6 +31,12 @@ function getUserById(userId) {
     .get(userId);
 }
 
+function updateBio(userId, bio) {
+  return db
+    .prepare('UPDATE users SET bio = ? WHERE user_id = ?')
+    .run(bio, userId);
+}
+
 function createOrder(userId, fullName, email, address, cityState, deliveryZip) {
   return db
     .prepare(
@@ -44,5 +50,6 @@ module.exports = {
   createUser,
   authenticate,
   getUserById,
+  updateBio,
   createOrder,
 };
