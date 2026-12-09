@@ -1,0 +1,35 @@
+extends layout
+
+block styles
+  link(href="/styles/registrationPage.css" rel="stylesheet")
+
+block content
+  main.register-container
+    h1 Create Account
+    form.register-form(action="/register" method="post")
+      .input-group
+        input#full-name(type="text" name="full-name" placeholder="First and Last Name" required)
+      .input-group
+        input#email(type="email" name="email" placeholder="Email Address" required)
+      .input-group
+        input#phone(type="tel" name="phone" placeholder="Mobile Phone Number" required)
+      .input-group.password-group
+        input#password(type="password" name="password" placeholder="Password" required)
+
+      .checkbox-group
+        label.checkbox-label
+          input(type="checkbox" name="terms" required)
+          span
+            | I have read and consent to the 
+            a(href="#") Terms of Service
+        label.checkbox-label
+          input(type="checkbox" name="conduct" required)
+          span
+            | I have read and consent to the 
+            a(href="#") User Code of Conduct
+
+      button.btn-register(type="submit") Register
+
+    p.login-prompt
+      | Have an account? 
+      a(href="/login") Sign In

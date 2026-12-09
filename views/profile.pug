@@ -1,0 +1,66 @@
+extends layout
+
+block styles
+  link(href="/styles/userAccount.css" rel="stylesheet")
+
+block content
+  main.profile-container
+    section.profile-header
+      .avatar-circle
+        p :D
+
+      .profile-info
+        h1.username= user.full_name
+
+        .bio-box
+          .bio-header
+            h2.bio-label BIO
+            button#edit-bio-btn.edit-bio-btn(type="button" aria-label="Edit bio")
+              img(src="/styles/images/pencil.svg" alt="Edit icon" height="20")
+
+          p#bio-text.bio-text= user.bio
+
+          form#bio-form.bio-form(action="/profile/bio" method="post" hidden)
+            textarea(name="bio" rows="3" maxlength="300" required)= user.bio
+            .bio-actions
+              button.btn-save-bio(type="submit") Save
+              button#cancel-bio-btn.btn-cancel-bio(type="button") Cancel
+
+    section.component-section
+      h2.section-title
+        | Saved Components 
+        img(src="/styles/images/heart.svg" alt="Heart icon" height="20")
+      .component-grid
+        a.component-card(href="#")
+          span RAM IMG
+        a.component-card(href="#")
+          span GPU IMG
+
+    section.component-section
+      h2.section-title
+        | Trending Components 
+        img(src="/styles/images/bolt.svg" alt="Bolt icon" height="20")
+      .component-grid
+        a.component-card(href="#")
+          span CPU IMG
+        a.component-card(href="#")
+          span MTHBRD IMG
+
+  script.
+    const editBtn = document.getElementById('edit-bio-btn');
+    const cancelBtn = document.getElementById('cancel-bio-btn');
+    const bioText = document.getElementById('bio-text');
+    const bioForm = document.getElementById('bio-form');
+    const bioInput = bioForm.querySelector('textarea');
+
+    editBtn.addEventListener('click', () => {
+      bioText.hidden = true;
+      bioForm.hidden = false;
+      bioInput.focus();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      bioInput.value = bioText.textContent;
+      bioForm.hidden = true;
+      bioText.hidden = false;
+    });

@@ -1,0 +1,389 @@
+extends layout
+
+block styles
+  link(href="/styles/storefront.css" rel="stylesheet")
+
+block scripts
+  script(src="/script.js" defer)
+
+block content
+  nav.navigation
+    a.active(href="#products" data-filter="") All Parts
+    a(href="#rtx5090" data-filter="gpu") Graphics Cards
+    a(href="#rtx5090" data-filter="50 series") RTX 50 Series
+    a(href="#rtx4090" data-filter="40 series") RTX 40 Series
+    a(href="#ryzen9800x3d" data-filter="cpu") Processors
+    a(href="#asus-x670e" data-filter="motherboard") Motherboards
+    a(href="#corsair-ddr5-32" data-filter="ram") RAM
+    a(href="#promotions") Deals
+
+  section#promotions.promos
+    .promo-ribbon Promotional Sale use code CSC to save 15%
+
+    .promo-layout
+      .promo-content
+        span.promo-label THE PC PARTSHUB SALE
+        h1
+          | MORE POWER.
+          br
+          | LESS COST.
+        h2.discount-title 15% OFF
+        p Upgrade your build with our selection of graphics cards, processors, motherboards and high-performance memory.
+        .promo-actions
+          a.shop-button(href="#products") Shop PC Parts &rarr;
+          button#copy-code.copy-code CODE: CSC
+
+      .promo-inventory
+        a.hero-gpu(href="/product?id=rtx5090")
+          img(src="/styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090")
+          span GeForce RTX 5090
+        a.hero-cpu(href="/product?id=ryzen7800x3d")
+          img(src="/styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D")
+          span AMD Ryzen 7
+        a.hero-ram(href="/product?id=gskill-trident-32")
+          img(src="/styles/images/gskill-trident-32.jpg" alt="G.Skill Trident Z5 RGB")
+          span DDR5 Memory
+
+  main.container
+    section.component-section
+      h2 Shop by Component
+      .component-grid
+        a.component-card(href="#rtx5090" data-filter="gpu")
+          img(src="/styles/images/rtx4090.jpg" alt="Graphics Cards")
+          h3 Graphics Cards
+          p High-performance GPUs for gaming and creative work.
+        a.component-card(href="#ryzen9800x3d" data-filter="cpu")
+          img(src="/styles/images/i9-14900k.jpg" alt="Processors")
+          h3 Processors
+          p Powerful CPUs for gaming, streaming and productivity.
+        a.component-card(href="#corsair-ddr5-32" data-filter="ram")
+          img(src="/styles/images/corsair-ddr5-32.jpg" alt="Memory")
+          h3 Memory
+          p High-speed DDR5 memory for your next build.
+        a.component-card(href="#asus-x670e" data-filter="motherboard")
+          img(src="/styles/images/asus-x670e.jpg" alt="Motherboards")
+          h3 Motherboards
+          p Reliable foundations for every PC build.
+
+    section#products
+      .section-heading
+        h2 Featured PC Parts
+        p#result-count(aria-live="polite") Showing 20 of 20 products
+
+      .product-grid
+        article#rtx5090.product-card(data-id="rtx5090" data-category="gpu graphics card 50 series" data-price="1999")
+          a.product-image-link(href="/product?id=rtx5090")
+            img(src="/styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5090") NVIDIA GeForce RTX 5090
+            .specifications
+              span 32GB GDDR7
+              span PCIe 5.0
+            p.description Flagship graphics performance for high-end gaming and creative workloads.
+            p.price $1,999.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx5080" data-category="gpu graphics card 50 series" data-price="1199")
+          a.product-image-link(href="/product?id=rtx5080")
+            img(src="/styles/images/rtx5080.jpg" alt="NVIDIA GeForce RTX 5080")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5080") NVIDIA GeForce RTX 5080
+            .specifications
+              span 16GB GDDR7
+              span PCIe 5.0
+            p.description Powerful graphics performance for demanding 4K gaming.
+            p.price $1,199.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx5070ti" data-category="gpu graphics card 50 series" data-price="899")
+          a.product-image-link(href="/product?id=rtx5070ti")
+            img(src="/styles/images/rtx5070ti.jpg" alt="NVIDIA GeForce RTX 5070 Ti")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5070ti") NVIDIA GeForce RTX 5070 Ti
+            .specifications
+              span 16GB GDDR7
+              span PCIe 5.0
+            p.description Enthusiast graphics performance with advanced ray tracing.
+            p.price $899.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx5070" data-category="gpu graphics card 50 series" data-price="699")
+          a.product-image-link(href="/product?id=rtx5070")
+            img(src="/styles/images/rtx5070.jpg" alt="NVIDIA GeForce RTX 5070")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5070") NVIDIA GeForce RTX 5070
+            .specifications
+              span 12GB GDDR7
+              span PCIe 5.0
+            p.description Excellent performance for high-refresh-rate 1440p gaming.
+            p.price $699.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx5060ti" data-category="gpu graphics card 50 series" data-price="499")
+          a.product-image-link(href="/product?id=rtx5060ti")
+            img(src="/styles/images/rtx5060ti.jpg" alt="NVIDIA GeForce RTX 5060 Ti")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5060ti") NVIDIA GeForce RTX 5060 Ti
+            .specifications
+              span GDDR7
+              span PCIe 5.0
+            p.description Midrange graphics performance for modern gaming systems.
+            p.price $499.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx5060" data-category="gpu graphics card 50 series" data-price="349")
+          a.product-image-link(href="/product?id=rtx5060")
+            img(src="/styles/images/rtx5060.jpg" alt="NVIDIA GeForce RTX 5060")
+          .product-details
+            span.category RTX 50 Series
+            h3
+              a(href="/product?id=rtx5060") NVIDIA GeForce RTX 5060
+            .specifications
+              span 8GB GDDR7
+              span PCIe 5.0
+            p.description Modern graphics performance for mainstream gaming builds.
+            p.price $349.00
+            button.add-to-cart Add to Cart
+
+        article#rtx4090.product-card(data-id="rtx4090" data-category="gpu graphics card 40 series" data-price="1799")
+          a.product-image-link(href="/product?id=rtx4090")
+            img(src="/styles/images/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090")
+          .product-details
+            span.category RTX 40 Series
+            h3
+              a(href="/product?id=rtx4090") NVIDIA GeForce RTX 4090
+            .specifications
+              span 24GB GDDR6X
+              span PCIe 4.0
+            p.description High-end graphics performance for gaming and content creation.
+            p.price $1,799.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx4080super" data-category="gpu graphics card 40 series" data-price="999")
+          a.product-image-link(href="/product?id=rtx4080super")
+            img(src="/styles/images/rtx4080super.jpg" alt="NVIDIA GeForce RTX 4080 Super")
+          .product-details
+            span.category RTX 40 Series
+            h3
+              a(href="/product?id=rtx4080super") NVIDIA GeForce RTX 4080 Super
+            .specifications
+              span 16GB GDDR6X
+              span PCIe 4.0
+            p.description Premium graphics performance for immersive 4K gaming.
+            p.price $999.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx4070tisuper" data-category="gpu graphics card 40 series" data-price="799")
+          a.product-image-link(href="/product?id=rtx4070tisuper")
+            img(src="/styles/images/rtx4070tisuper.jpg" alt="NVIDIA GeForce RTX 4070 Ti Super")
+          .product-details
+            span.category RTX 40 Series
+            h3
+              a(href="/product?id=rtx4070tisuper") NVIDIA GeForce RTX 4070 Ti Super
+            .specifications
+              span 16GB GDDR6X
+              span PCIe 4.0
+            p.description High-performance graphics for demanding gaming systems.
+            p.price $799.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="rtx4060ti" data-category="gpu graphics card 40 series" data-price="399")
+          a.product-image-link(href="/product?id=rtx4060ti")
+            img(src="/styles/images/rtx4060ti.jpg" alt="NVIDIA GeForce RTX 4060 Ti")
+          .product-details
+            span.category RTX 40 Series
+            h3
+              a(href="/product?id=rtx4060ti") NVIDIA GeForce RTX 4060 Ti
+            .specifications
+              span GDDR6
+              span PCIe 4.0
+            p.description Efficient graphics performance for everyday gaming.
+            p.price $399.00
+            button.add-to-cart Add to Cart
+
+        article#ryzen9800x3d.product-card(data-id="ryzen9800x3d" data-category="cpu processor amd ryzen am5" data-price="549")
+          a.product-image-link(href="/product?id=ryzen9800x3d")
+            img(src="/styles/images/ryzen9800x3d.jpg" alt="AMD Ryzen 7 9800X3D")
+          .product-details
+            span.category Processor
+            h3
+              a(href="/product?id=ryzen9800x3d") AMD Ryzen 7 9800X3D
+            .specifications
+              span 8 Cores
+              span 16 Threads
+              span AM5
+            p.description High-performance gaming processor featuring AMD 3D V-Cache.
+            p.price $549.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="i9-14900k" data-category="cpu processor intel lga1700" data-price="579")
+          a.product-image-link(href="/product?id=i9-14900k")
+            img(src="/styles/images/i9-14900k.jpg" alt="Intel Core i9-14900K")
+          .product-details
+            span.category Processor
+            h3
+              a(href="/product?id=i9-14900k") Intel Core i9-14900K
+            .specifications
+              span 24 Cores
+              span 32 Threads
+              span LGA1700
+            p.description Powerful desktop processor for gaming and heavy multitasking.
+            p.price $579.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="ryzen7800x3d" data-category="cpu processor amd ryzen am5" data-price="389")
+          a.product-image-link(href="/product?id=ryzen7800x3d")
+            img(src="/styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D")
+          .product-details
+            span.category Processor
+            h3
+              a(href="/product?id=ryzen7800x3d") AMD Ryzen 7 7800X3D
+            .specifications
+              span 8 Cores
+              span 16 Threads
+              span AM5
+            p.description Gaming-focused processor with AMD 3D V-Cache technology.
+            p.price $389.00
+            button.add-to-cart Add to Cart
+
+        article#asus-x670e.product-card(data-id="asus-x670e" data-category="motherboard asus amd am5 ddr5" data-price="429")
+          a.product-image-link(href="/product?id=asus-x670e")
+            img(src="/styles/images/asus-x670e.jpg" alt="ASUS ROG Strix X670E-E")
+          .product-details
+            span.category Motherboard
+            h3
+              a(href="/product?id=asus-x670e") ASUS ROG Strix X670E-E Gaming WiFi
+            .specifications
+              span AM5
+              span DDR5
+              span ATX
+            p.description Premium motherboard for high-performance AMD Ryzen builds.
+            p.price $429.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="msi-b650" data-category="motherboard msi amd am5 ddr5" data-price="219")
+          a.product-image-link(href="/product?id=msi-b650")
+            img(src="/styles/images/msi-b650.jpg" alt="MSI MAG B650 Tomahawk WiFi")
+          .product-details
+            span.category Motherboard
+            h3
+              a(href="/product?id=msi-b650") MSI MAG B650 Tomahawk WiFi
+            .specifications
+              span AM5
+              span DDR5
+              span ATX
+            p.description Reliable motherboard for modern AMD gaming systems.
+            p.price $219.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="gigabyte-z790" data-category="motherboard gigabyte intel lga1700 ddr5" data-price="259")
+          a.product-image-link(href="/product?id=gigabyte-z790")
+            img(src="/styles/images/gigabyte-z790.jpg" alt="Gigabyte Z790 AORUS Elite AX")
+          .product-details
+            span.category Motherboard
+            h3
+              a(href="/product?id=gigabyte-z790") Gigabyte Z790 AORUS Elite AX
+            .specifications
+              span LGA1700
+              span DDR5
+              span ATX
+            p.description Performance motherboard for Intel desktop processors.
+            p.price $259.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="asrock-b760" data-category="motherboard asrock intel lga1700 ddr5" data-price="149")
+          a.product-image-link(href="/product?id=asrock-b760")
+            img(src="/styles/images/asrock-b760.jpg" alt="ASRock B760 Pro RS")
+          .product-details
+            span.category Motherboard
+            h3
+              a(href="/product?id=asrock-b760") ASRock B760 Pro RS
+            .specifications
+              span LGA1700
+              span DDR5
+              span ATX
+            p.description Affordable motherboard for everyday Intel PC builds.
+            p.price $149.00
+            button.add-to-cart Add to Cart
+
+        article#corsair-ddr5-32.product-card(data-id="corsair-ddr5-32" data-category="ram memory corsair ddr5 32gb" data-price="119")
+          a.product-image-link(href="/product?id=corsair-ddr5-32")
+            img(src="/styles/images/corsair-ddr5-32.jpg" alt="Corsair Vengeance DDR5 32GB")
+          .product-details
+            span.category Memory
+            h3
+              a(href="/product?id=corsair-ddr5-32") Corsair Vengeance DDR5 32GB
+            .specifications
+              span 32GB
+              span DDR5
+              span 2x16GB
+            p.description High-speed desktop memory for gaming and multitasking.
+            p.price $119.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="gskill-trident-32" data-category="ram memory gskill g.skill ddr5 rgb 32gb" data-price="139")
+          a.product-image-link(href="/product?id=gskill-trident-32")
+            img(src="/styles/images/gskill-trident-32.jpg" alt="G.Skill Trident Z5 RGB 32GB")
+          .product-details
+            span.category Memory
+            h3
+              a(href="/product?id=gskill-trident-32") G.Skill Trident Z5 RGB 32GB
+            .specifications
+              span 32GB
+              span DDR5
+              span RGB
+            p.description High-performance DDR5 memory with customizable RGB lighting.
+            p.price $139.00
+            button.add-to-cart Add to Cart
+
+        article.product-card(data-id="kingston-fury-64" data-category="ram memory kingston ddr5 64gb" data-price="229")
+          a.product-image-link(href="/product?id=kingston-fury-64")
+            img(src="/styles/images/kingston-fury-64.jpg" alt="Kingston Fury Beast DDR5 64GB")
+          .product-details
+            span.category Memory
+            h3
+              a(href="/product?id=kingston-fury-64") Kingston Fury Beast DDR5 64GB
+            .specifications
+              span 64GB
+              span DDR5
+              span 2x32GB
+            p.description High-capacity memory for demanding workloads.
+            p.price $229.00
+            button.add-to-cart Add to Cart
+
+      #no-results(hidden)
+        h2 No products found
+        p Try another search or product category.
+        button#clear-search Show All Products
+
+  dialog#cart-dialog
+    .dialog-header
+      h2 Your Shopping Cart
+      button#close-cart.close-button(aria-label="Close shopping cart") &times;
+    #cart-items
+    .discount-section
+      label(for="discount-input") Promotional Code
+      .discount-form
+        input#discount-input(type="text" placeholder="Enter promotional code")
+        button#apply-discount Apply
+      p#discount-message(aria-live="polite")
+    .cart-summary
+      p
+        | Subtotal: 
+        strong#cart-subtotal $0.00
+      p
+        | Discount: 
+        strong#cart-discount $0.00
+      h3
+        | Total: 
+        span#cart-total $0.00

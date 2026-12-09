@@ -1,0 +1,47 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'PCPartsHub'
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet")
+    link(href="/styles/site.css" rel="stylesheet")
+    block styles
+    block scripts
+
+  body
+    header.site-header
+      nav.site-nav(aria-label="Main navigation")
+        a.brand(href="/")
+          span.brand-icon ▣
+          | PCParts
+          span Hub
+        .primary-links
+          a(href="/" class=(activePage === 'home' ? 'active' : '') aria-current=(activePage === 'home' ? 'page' : false)) Home
+          a(href="/about" class=(activePage === 'about' ? 'active' : '') aria-current=(activePage === 'about' ? 'page' : false)) About
+          a(href="/faq" class=(activePage === 'faq' ? 'active' : '') aria-current=(activePage === 'faq' ? 'page' : false)) FAQ
+        a.nav-action(href="/profile" aria-current=(activePage === 'profile' ? 'page' : false)) ♙ Profile
+        form.search-box(action="/" method="get" role="search")
+          input(type="search" name="search" placeholder="Search PC parts..." aria-label="Search PC parts")
+          button(type="submit" aria-label="Search") ⌕
+        a.nav-action(href="/payment" aria-current=(activePage === 'payment' ? 'page' : false) aria-label="Shopping cart")
+          | 🛒 
+          span.cart-count 0
+
+    if errors && errors.length
+      ul.error-list(style="max-width: 440px; margin: 20px auto 0; color: #f87171; list-style: inside;")
+        each err in errors
+          li= err
+
+    block content
+
+    footer.page-footer
+      p
+        a(href="/about") About
+        |  &nbsp;|&nbsp; 
+        a(href="/faq") FAQ
+        |  &nbsp;|&nbsp; 
+        a(href="/login") Sign In
+      p © 2026 PCPartsHub. All rights reserved.
