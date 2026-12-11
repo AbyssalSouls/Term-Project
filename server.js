@@ -7,11 +7,11 @@ const requireLogin = require('./middleware/requireLogin');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 1. View engine setup (Activity 2)
+// 1. View engine setup 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
-// 2. Middleware (Activities 1, 3, 5)
+// 2. Middleware 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 app.use(
