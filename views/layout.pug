@@ -24,7 +24,7 @@ html(lang="en")
           a(href="/faq" class=(activePage === 'faq' ? 'active' : '') aria-current=(activePage === 'faq' ? 'page' : false)) FAQ
         a.nav-action(href="/profile" aria-current=(activePage === 'profile' ? 'page' : false)) ♙ Profile
         form.search-box(action="/" method="get" role="search")
-          input(type="search" name="search" placeholder="Search PC parts..." aria-label="Search PC parts")
+          input(type="search" name="search" value=searchQuery placeholder="Search PC parts..." aria-label="Search PC parts")
           button(type="submit" aria-label="Search") ⌕
         a.nav-action(href="/payment" aria-current=(activePage === 'payment' ? 'page' : false) aria-label="Shopping cart")
           | 🛒 
