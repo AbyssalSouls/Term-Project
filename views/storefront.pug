@@ -7,63 +7,65 @@ block scripts
   script(src="/script.js" defer)
 
 block content
-  nav.navigation(hidden=searchQuery)
-    a.active(href="#products" data-filter="") All Parts
-    a(href="#rtx5090" data-filter="gpu") Graphics Cards
-    a(href="#rtx5090" data-filter="50 series") RTX 50 Series
-    a(href="#rtx4090" data-filter="40 series") RTX 40 Series
-    a(href="#ryzen9800x3d" data-filter="cpu") Processors
-    a(href="#asus-x670e" data-filter="motherboard") Motherboards
-    a(href="#corsair-ddr5-32" data-filter="ram") RAM
-    a(href="#promotions") Deals
+  if !searchQuery
+    nav.navigation
+      a.active(href="#products" data-filter="") All Parts
+      a(href="#rtx5090" data-filter="gpu") Graphics Cards
+      a(href="#rtx5090" data-filter="50 series") RTX 50 Series
+      a(href="#rtx4090" data-filter="40 series") RTX 40 Series
+      a(href="#ryzen9800x3d" data-filter="cpu") Processors
+      a(href="#asus-x670e" data-filter="motherboard") Motherboards
+      a(href="#corsair-ddr5-32" data-filter="ram") RAM
+      a(href="#promotions") Deals
 
-  section#promotions.promos(hidden=searchQuery)
-    .promo-ribbon Promotional Sale use code CSC to save 15%
+    section#promotions.promos
+      .promo-ribbon Promotional Sale use code CSC to save 15%
 
-    .promo-layout
-      .promo-content
-        span.promo-label THE PC PARTSHUB SALE
-        h1
-          | MORE POWER.
-          br
-          | LESS COST.
-        h2.discount-title 15% OFF
-        p Upgrade your build with our selection of graphics cards, processors, motherboards and high-performance memory.
-        .promo-actions
-          a.shop-button(href="#products") Shop PC Parts &rarr;
-          button#copy-code.copy-code CODE: CSC
+      .promo-layout
+        .promo-content
+          span.promo-label THE PC PARTSHUB SALE
+          h1
+            | MORE POWER.
+            br
+            | LESS COST.
+          h2.discount-title 15% OFF
+          p Upgrade your build with our selection of graphics cards, processors, motherboards and high-performance memory.
+          .promo-actions
+            a.shop-button(href="#products") Shop PC Parts &rarr;
+            button#copy-code.copy-code CODE: CSC
 
-      .promo-inventory
-        a.hero-gpu(href="/product?id=rtx5090")
-          img(src="/styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090")
-          span GeForce RTX 5090
-        a.hero-cpu(href="/product?id=ryzen7800x3d")
-          img(src="/styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D")
-          span AMD Ryzen 7
-        a.hero-ram(href="/product?id=gskill-trident-32")
-          img(src="/styles/images/gskill-trident-32.jpg" alt="G.Skill Trident Z5 RGB")
-          span DDR5 Memory
+        .promo-inventory
+          a.hero-gpu(href="/product?id=rtx5090")
+            img(src="/styles/images/rtx5090.jpg" alt="NVIDIA GeForce RTX 5090")
+            span GeForce RTX 5090
+          a.hero-cpu(href="/product?id=ryzen7800x3d")
+            img(src="/styles/images/ryzen7800x3d.jpg" alt="AMD Ryzen 7 7800X3D")
+            span AMD Ryzen 7
+          a.hero-ram(href="/product?id=gskill-trident-32")
+            img(src="/styles/images/gskill-trident-32.jpg" alt="G.Skill Trident Z5 RGB")
+            span DDR5 Memory
 
   main.container
-    section.component-section(hidden=searchQuery)
-      h2 Shop by Component
-      .component-grid
-        a.component-card(href="#rtx5090" data-filter="gpu")
-          img(src="/styles/images/rtx4090.jpg" alt="Graphics Cards")
-          h3 Graphics Cards
-          p High-performance GPUs for gaming and creative work.
-        a.component-card(href="#ryzen9800x3d" data-filter="cpu")
-          img(src="/styles/images/i9-14900k.jpg" alt="Processors")
-          h3 Processors
-          p Powerful CPUs for gaming, streaming and productivity.
-        a.component-card(href="#corsair-ddr5-32" data-filter="ram")
-          img(src="/styles/images/corsair-ddr5-32.jpg" alt="Memory")
-          h3 Memory
-          p High-speed DDR5 memory for your next build.
-        a.component-card(href="#asus-x670e" data-filter="motherboard")
-          img(src="/styles/images/asus-x670e.jpg" alt="Motherboards")
-          h3 Motherboards
-          p Reliable foundations for every PC build.
+    if !searchQuery
+      section.component-section
+        h2 Shop by Component
+        .component-grid
+          a.component-card(href="#rtx5090" data-filter="gpu")
+            img(src="/styles/images/rtx4090.jpg" alt="Graphics Cards")
+            h3 Graphics Cards
+            p High-performance GPUs for gaming and creative work.
+          a.component-card(href="#ryzen9800x3d" data-filter="cpu")
+            img(src="/styles/images/i9-14900k.jpg" alt="Processors")
+            h3 Processors
+            p Powerful CPUs for gaming, streaming and productivity.
+          a.component-card(href="#corsair-ddr5-32" data-filter="ram")
+            img(src="/styles/images/corsair-ddr5-32.jpg" alt="Memory")
+            h3 Memory
+            p High-speed DDR5 memory for your next build.
+          a.component-card(href="#asus-x670e" data-filter="motherboard")
+            img(src="/styles/images/asus-x670e.jpg" alt="Motherboards")
+            h3 Motherboards
+            p Reliable foundations for every PC build.
 
     section#products
       .section-heading
