@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const session = require('express-session');
 const users = require('./models/users');
+const { products, searchProducts } = require('./models/products');
 const requireLogin = require('./middleware/requireLogin');
 
 const app = express();
@@ -26,12 +27,22 @@ app.use(
 app.use((req, res, next) => {
   res.locals.currentUser = req.session.fullName || null;
   res.locals.year = new Date().getFullYear();
+  res.locals.searchQuery =
+    typeof req.query.search === 'string' ? req.query.search.trim() : '';
   next();
 });
 
 // 3. Page Routes (GET)
 app.get('/', (req, res) => {
-  res.render('storefront', { title: 'PCPartsHub', activePage: 'home' });
+  const searchQuery = res.locals.searchQuery;
+
+  res.render('storefront', {
+    title: searchQuery ? 'Search Results | PCPartsHub' : 'PCPartsHub',
+    activePage: 'home',
+    products: searchProducts(searchQuery),
+    totalProducts: products.length,
+    searchQuery,
+  });
 });
 
 app.get('/product', (req, res) => {
