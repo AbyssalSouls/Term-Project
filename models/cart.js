@@ -1,9 +1,19 @@
 const db = require('../db/database');
+const { products } = require('./products');
 
 function getItems(userId) {
-  return db.prepare(
+  const rows = db.prepare(
     'SELECT * FROM cart_items WHERE user_id = ? ORDER BY product_name'
   ).all(userId);
+
+  return rows.map((row) => {
+    const product = products.find((p) => p.id === row.product_id);
+    return {
+      ...row,
+      image: product ? product.image : null,
+      imageAlt: product ? product.imageAlt : row.product_name,
+    };
+  });
 }
 
 function getCount(userId) {
@@ -22,8 +32,15 @@ function addItem(userId, product, quantity) {
 }
 
 function removeItem(userId, productId) {
-  db.prepare('DELETE FROM cart_items WHERE user_id = ? AND product_id = ?')
+  db.prepare(
+    'DELETE FROM cart_items WHERE user_id = ? AND product_id = ?')
     .run(userId, productId);
 }
 
-module.exports = { getItems, getCount, addItem, removeItem };
+function updateQuantity(userId, productId, quantity) {
+  db.prepare(
+    'UPDATE cart_items SET quantity = ? WHERE user_id = ? AND product_id = ?'
+  ).run(quantity, userId, productId);
+}
+
+module.exports = { getItems, getCount, addItem, removeItem, updateQuantity };

@@ -38,14 +38,14 @@ html(lang="en")
     block content
 
     footer.page-footer
-      p
+      .footer-links
         a(href="/about") About
         |  &nbsp;|&nbsp; 
         a(href="/faq") FAQ
         |  &nbsp;|&nbsp; 
         if !currentUser
           a(href="/login") Sign In
-      if currentUser
-        form(action="/logout" method="post")
-          button(type="submit") Log Out
+        else
+          form.footer-logout-form(action="/logout" method="post")
+            button.footer-link-btn(type="submit") Sign Out
       p © 2026 PCPartsHub. All rights reserved.

@@ -50,6 +50,11 @@ block content
             button.purchase-button(type="submit") Add to Cart
           a.view-cart-button(href="/cart") View Shopping Cart
 
+          form.save-form(action='/saved/toggle/' + product.id method="post")
+            button.save-button(type="submit" class=(isSaved ? 'saved' : ' '))
+              img(src="/styles/images/heart.svg" alt="heart icon" height="18")
+              span= isSaved ? 'Saved' : "Save Component"
+
           a.continue-shopping(href="/") &larr; Continue Shopping
 
       if product.id === 'rtx5090'

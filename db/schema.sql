@@ -27,3 +27,10 @@ CREATE TABLE IF NOT EXISTS cart_items (
   quantity         INTEGER NOT NULL CHECK (quantity > 0),
   PRIMARY KEY (user_id, product_id)
 );
+
+CREATE TABLE IF NOT EXISTS saved_items (
+  user_id    INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  product_id TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, product_id)
+);
