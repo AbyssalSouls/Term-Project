@@ -28,23 +28,26 @@ block content
 
     section.component-section
       h2.section-title
-        | Saved Components 
+        | Saved Components
         img(src="/styles/images/heart.svg" alt="Heart icon" height="20")
-      .component-grid
-        a.component-card(href="#")
-          span RAM IMG
-        a.component-card(href="#")
-          span GPU IMG
+      if savedItems && savedItems.length
+        .component-grid
+          each item in savedItems
+            a.component-card(href='/product?id=' + item.id)
+              img(src='/styles/images/' + item.image alt=item.imageAlt)
+              span.saved-name= item.name
+      else
+        p.empty-saved No saved components yet.
 
     section.component-section
       h2.section-title
-        | Trending Components 
-        img(src="/styles/images/bolt.svg" alt="Bolt icon" height="20")
+        | Trending Components
+        img(src="/styles/images/bolt.svg" alt="Lightning bolt icon" height="20")
       .component-grid
-        a.component-card(href="#")
-          span CPU IMG
-        a.component-card(href="#")
-          span MTHBRD IMG
+        each item in trendingItems
+          a.component-card(href='/product?id=' + item.id)
+            img(src='/styles/images/' + item.image alt=item.imageAlt)
+            span.saved-name= item.name
 
   script.
     const editBtn = document.getElementById('edit-bio-btn');

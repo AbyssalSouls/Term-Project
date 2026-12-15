@@ -2,11 +2,15 @@ const express = require('express');
 const path = require('path');
 const session = require('express-session');
 const users = require('./models/users');
+const cart = require('./models/cart');
+const saved = require('./models/saved');
 const { products, searchProducts } = require('./models/products');
 const requireLogin = require('./middleware/requireLogin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const formatMoney = (cents) =>
+  (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
 // 1. View engine setup 
 app.set('view engine', 'pug');
@@ -26,6 +30,7 @@ app.use(
 // Make current user & year available to all Pug templates
 app.use((req, res, next) => {
   res.locals.currentUser = req.session.fullName || null;
+  res.locals.cartCount = req.session.userId ? cart.getCount(req.session.userId) : 0;
   res.locals.year = new Date().getFullYear();
   res.locals.searchQuery =
     typeof req.query.search === 'string' ? req.query.search.trim() : '';
@@ -46,11 +51,61 @@ app.get('/', (req, res) => {
 });
 
 app.get('/product', (req, res) => {
+  const product = products.find((item) => item.id === req.query.id);
+  if (!product) return res.status(404).render('404', { title: 'Product Not Found' });
+  const category = product.category.split(' ')[0];
+  const relatedProducts = products.filter((item) =>
+    item.id !== product.id && item.category.split(' ')[0] === category
+  ).slice(0, 3);
+  const isSaved = req.session.userId ? saved.isSaved(req.session.userId, product.id) : false;
+
   res.render('product', {
-    title: 'Product Details | PCPartsHub',
+    title: product.name + ' | PCPartsHub',
+    relatedProducts,
     activePage: 'home',
-    productId: req.query.id || null,
+    product,
+    isSaved,
   });
+});
+
+app.get('/cart', requireLogin, (req, res) => {
+  const items = cart.getItems(req.session.userId);
+  const subtotal = items.reduce((sum, item) => sum + item.unit_price_cents * item.quantity, 0);
+  res.render('cart', {
+    title: 'Shopping Cart | PCPartsHub',
+    activePage: 'cart',
+    items,
+    subtotal,
+    money: formatMoney,
+  });
+});
+
+app.post('/cart/add/:productId', requireLogin, (req, res) => {
+  const product = products.find((item) => item.id === req.params.productId);
+  if (!product) return res.status(404).render('404', { title: 'Product Not Found' });
+
+  const quantity = Number(req.body?.quantity ?? 1);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return res.status(400).send('Choose a quantity from 1 to 10.');
+  }
+
+  cart.addItem(req.session.userId, product, quantity);
+  res.redirect('/cart');
+});
+
+app.post('/cart/remove/:productId', requireLogin, (req, res) => {
+  cart.removeItem(req.session.userId, req.params.productId);
+  res.redirect('/cart');
+});
+
+app.post('/cart/update/:productId', requireLogin, (req, res) => {
+  const quantity = Number(req.body?.quantity);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return res.status(400).send('Choose a quantity from 1 to 10.');
+  }
+
+  cart.updateQuantity(req.session.userId, req.params.productId, quantity);
+  res.redirect('/cart');
 });
 
 app.get('/about', (req, res) => {
@@ -84,20 +139,35 @@ app.get('/register', (req, res) => {
 
 app.get('/profile', requireLogin, (req, res) => {
   const user = users.getUserById(req.session.userId);
+  const savedItems = saved.getSavedItems(req.session.userId);
+  const trendingItems = [...products]
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3);
   res.render('profile', {
     title: 'User Profile | PCPartsHub',
     activePage: 'profile',
     user,
+    savedItems,
+    trendingItems,
   });
 });
 
 app.get('/payment', (req, res) => {
+  const items = req.session.userId ? cart.getItems(req.session.userId) : [];
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.unit_price_cents * item.quantity,
+    0
+  );
+
   res.render('payment', {
     title: 'Payment | PCPartsHub',
     activePage: 'payment',
     errors: [],
     values: {},
     orderConfirmed: req.query.confirmed === '1',
+    items,
+    subtotal,
+    money: formatMoney,
   });
 });
 
@@ -178,6 +248,14 @@ app.post('/profile/bio', requireLogin, (req, res) => {
   res.redirect('/profile');
 });
 
+app.post('/saved/toggle/:productId', requireLogin, (req, res) => {
+  const product = products.find((item) => item.id === req.params.productId);
+  if (!product) return res.status(404).render('404', { title: 'Product Not Found' });
+
+  saved.toggleSaved(req.session.userId, product.id);
+  res.redirect(`/product?id=${product.id}`);
+});
+
 app.post('/payment', (req, res) => {
   const fullName = (req.body.fullName || '').trim();
   const email = (req.body.email || '').trim().toLowerCase();
@@ -191,12 +269,21 @@ app.post('/payment', (req, res) => {
   }
 
   if (errors.length > 0) {
+    const items = req.session.userId ? cart.getItems(req.session.userId) : [];
+    const subtotal = items.reduce(
+      (sum, item) => sum + item.unit_price_cents * item.quantity,
+      0
+    );
+
     return res.status(400).render('payment', {
       title: 'Payment | PCPartsHub',
       activePage: 'payment',
       errors,
       values: { fullName, email, address, cityState, deliveryZip },
       orderConfirmed: false,
+      items,
+      subtotal,
+      money: formatMoney,
     });
   }
 

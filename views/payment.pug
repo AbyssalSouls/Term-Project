@@ -33,15 +33,18 @@ block content
       section.checkout-section
         h2.section-heading Order Summary
         .section-box
-          .summary-grid
-            a.component-card(href="#")
-              span GPU IMG
-            a.component-card(href="#")
-              span CPU IMG
-            a.component-card(href="#")
-              span MB IMG
+          if items && items.length
+            .summary-grid
+              each item in items
+                a.component-card(href='/product?id=' + item.product_id)
+                  if item.image
+                    img(src='/styles/images/' + item.image alt=item.imageAlt)
+                  span.summary-name= item.product_name
+                  span.summary-qty Qty: #{item.quantity}
+          else
+            p.empty-summary Your cart is empty!
           p.order-total
             | Total: 
-            span $$$
+            span= money(subtotal)
 
       button.btn-confirm(type="submit") Confirm Order

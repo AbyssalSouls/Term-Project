@@ -3,9 +3,6 @@ extends layout
 block styles
   link(href="/styles/storefront.css" rel="stylesheet")
 
-block scripts
-  script(src="/script.js" defer)
-
 block content
   if !searchQuery
     nav.navigation
@@ -90,7 +87,8 @@ block content
                   span= specification
               p.description= product.description
               p.price= product.formattedPrice
-              button.add-to-cart Add to Cart
+              form(action='/cart/add/' + product.id method="post")
+                button.add-to-cart(type="submit") Add to Cart
 
       if products.length === 0
         #no-results
@@ -98,25 +96,3 @@ block content
           p Try a different product name, brand, or category.
           form(action="/" method="get")
             button#clear-search(type="submit") Show All Products
-
-  dialog#cart-dialog
-    .dialog-header
-      h2 Your Shopping Cart
-      button#close-cart.close-button(aria-label="Close shopping cart") &times;
-    #cart-items
-    .discount-section
-      label(for="discount-input") Promotional Code
-      .discount-form
-        input#discount-input(type="text" placeholder="Enter promotional code")
-        button#apply-discount Apply
-      p#discount-message(aria-live="polite")
-    .cart-summary
-      p
-        | Subtotal: 
-        strong#cart-subtotal $0.00
-      p
-        | Discount: 
-        strong#cart-discount $0.00
-      h3
-        | Total: 
-        span#cart-total $0.00

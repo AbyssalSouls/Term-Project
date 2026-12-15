@@ -646,6 +646,37 @@ dialog::backdrop {
   text-decoration: underline;
 }
 
+.cart-qty-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cart-qty-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--charcoal);
+}
+
+.update-qty-btn {
+  padding: 5px 10px;
+  background-color: var(--orange);
+  color: var(--charcoal);
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.update-qty-btn:hover {
+  background-color: var(--orange-hover);
+}
+
 .discount-section {
   padding: 20px 0;
 }
@@ -932,6 +963,37 @@ dialog::backdrop {
   color: white;
 }
 
+.save-form {
+  margin-top: 12px;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: white;
+  color: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.save-button:hover {
+  border-color: var(--orange);
+  background-color: #fff7ed;
+}
+
+.save-button.saved {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
 #cart-message {
   color: var(--green);
   font-size: 14px;
@@ -1162,6 +1224,32 @@ dialog::backdrop {
   padding: 20px;
   color: #bdc2c9;
   font-size: 12px;
+}
+
+.cart-page {
+  max-width: 700px;
+  text-align: center;
+}
+
+.cart-page .cart-item {
+  justify-content: center;
+  gap: 24px;
+  text-align: left;
+}
+
+.cart-page .cart-item-details {
+  flex: 0 1 300px;
+}
+
+.cart-page .cart-summary {
+  justify-content: center;
+  margin: 20px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.cart-page .continue-shopping {
+  margin-top: 16px;
 }
 
 @media (max-width: 1100px) {

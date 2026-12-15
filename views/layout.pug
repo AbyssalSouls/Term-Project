@@ -26,9 +26,9 @@ html(lang="en")
         form.search-box(action="/" method="get" role="search")
           input(type="search" name="search" value=searchQuery placeholder="Search PC parts..." aria-label="Search PC parts")
           button(type="submit" aria-label="Search") ⌕
-        a.nav-action(href="/payment" aria-current=(activePage === 'payment' ? 'page' : false) aria-label="Shopping cart")
+        a.nav-action(href="/cart" aria-current=(activePage === 'cart' ? 'page' : false) aria-label="Shopping cart")
           | 🛒 
-          span.cart-count 0
+          span.cart-count= cartCount
 
     if errors && errors.length
       ul.error-list(style="max-width: 440px; margin: 20px auto 0; color: #f87171; list-style: inside;")
@@ -38,10 +38,14 @@ html(lang="en")
     block content
 
     footer.page-footer
-      p
+      .footer-links
         a(href="/about") About
         |  &nbsp;|&nbsp; 
         a(href="/faq") FAQ
         |  &nbsp;|&nbsp; 
-        a(href="/login") Sign In
+        if !currentUser
+          a(href="/login") Sign In
+        else
+          form.footer-logout-form(action="/logout" method="post")
+            button.footer-link-btn(type="submit") Sign Out
       p © 2026 PCPartsHub. All rights reserved.
