@@ -18,3 +18,12 @@ CREATE TABLE IF NOT EXISTS orders (
   delivery_zip  TEXT NOT NULL,
   created_at    DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  user_id          INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  product_id       TEXT NOT NULL,
+  product_name     TEXT NOT NULL,
+  unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents >= 0),
+  quantity         INTEGER NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (user_id, product_id)
+);
