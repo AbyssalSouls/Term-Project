@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const session = require('express-session');
 const users = require('./models/users');
+const cart = require('./models/cart');
 const { products, searchProducts } = require('./models/products');
 const requireLogin = require('./middleware/requireLogin');
 
@@ -26,6 +27,7 @@ app.use(
 // Make current user & year available to all Pug templates
 app.use((req, res, next) => {
   res.locals.currentUser = req.session.fullName || null;
+  res.locals.cartCount = req.session.userId ? cart.getCount(req.session.userId) : 0;
   res.locals.year = new Date().getFullYear();
   res.locals.searchQuery =
     typeof req.query.search === 'string' ? req.query.search.trim() : '';
@@ -46,11 +48,49 @@ app.get('/', (req, res) => {
 });
 
 app.get('/product', (req, res) => {
+  const product = products.find((item) => item.id === req.query.id);
+  if (!product) return res.status(404).render('404', { title: 'Product Not Found' });
+  const category = product.category.split(' ')[0];
+  const relatedProducts = products.filter((item) =>
+    item.id !== product.id && item.category.split(' ')[0] === category
+  ).slice(0, 3);
+
   res.render('product', {
-    title: 'Product Details | PCPartsHub',
+    title: product.name + ' | PCPartsHub',
+    relatedProducts,
     activePage: 'home',
-    productId: req.query.id || null,
+    product,
   });
+});
+
+app.get('/cart', requireLogin, (req, res) => {
+  const items = cart.getItems(req.session.userId);
+  const subtotal = items.reduce((sum, item) => sum + item.unit_price_cents * item.quantity, 0);
+  res.render('cart', {
+    title: 'Shopping Cart | PCPartsHub',
+    activePage: 'cart',
+    items,
+    subtotal,
+    money: (cents) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }),
+  });
+});
+
+app.post('/cart/add/:productId', requireLogin, (req, res) => {
+  const product = products.find((item) => item.id === req.params.productId);
+  if (!product) return res.status(404).render('404', { title: 'Product Not Found' });
+
+  const quantity = Number(req.body?.quantity ?? 1);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return res.status(400).send('Choose a quantity from 1 to 10.');
+  }
+
+  cart.addItem(req.session.userId, product, quantity);
+  res.redirect('/cart');
+});
+
+app.post('/cart/remove/:productId', requireLogin, (req, res) => {
+  cart.removeItem(req.session.userId, req.params.productId);
+  res.redirect('/cart');
 });
 
 app.get('/about', (req, res) => {
