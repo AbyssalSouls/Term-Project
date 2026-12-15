@@ -1,0 +1,24 @@
+extends layout
+
+block styles
+  link(href="/styles/storefront.css" rel="stylesheet")
+
+block content
+  main.container
+    h1 #{currentUser}'s Shopping Cart
+    if items.length
+      each item in items
+        article.cart-item
+          .cart-item-details
+            h3
+              a(href='/product?id=' + item.product_id)= item.product_name
+            p Quantity: #{item.quantity}
+            p Unit price: #{money(item.unit_price_cents)}
+          form(action='/cart/remove/' + item.product_id method="post")
+            button.remove-item(type="submit" aria-label='Remove ' + item.product_name) Remove
+      p.cart-summary Subtotal: #{money(subtotal)}
+      a.shop-button(href="/payment") Checkout
+    else
+      p Your cart is empty.
+    p
+      a.continue-shopping(href="/#products") Continue Shopping
