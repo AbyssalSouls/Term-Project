@@ -5,9 +5,9 @@ function createUser(fullName, email, phone, password) {
   const passwordHash = bcrypt.hashSync(password, 10);
   const result = db
     .prepare(
-      'INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)'
+      'INSERT INTO users (full_name, email, phone, password_hash, bio) VALUES (?, ?, ?, ?, ?)'
     )
-    .run(fullName, email, phone, passwordHash);
+    .run(fullName, email, phone, passwordHash, '');
 
   return { userId: result.lastInsertRowid, fullName };
 }
