@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
   email         TEXT NOT NULL UNIQUE,
   phone         TEXT NOT NULL,
   password_hash TEXT NOT NULL,
-  bio           TEXT DEFAULT 'PC builder and hardware enthusiast.',
+  bio           TEXT DEFAULT '',
   created_at    DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

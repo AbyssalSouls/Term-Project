@@ -10,4 +10,13 @@ db.pragma('foreign_keys = ON');
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf-8');
 db.exec(schema);
 
+// Clear the old automatic bio once when an existing database is opened.
+db.transaction(() => {
+  if (db.pragma('user_version', { simple: true }) === 0) {
+    db.prepare("UPDATE users SET bio = '' WHERE bio = ?")
+      .run('PC builder and hardware enthusiast.');
+    db.pragma('user_version = 1');
+  }
+}).immediate();
+
 module.exports = db;
