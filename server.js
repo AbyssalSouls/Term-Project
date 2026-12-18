@@ -240,11 +240,14 @@ app.post('/logout', (req, res) => {
 });
 
 app.post('/profile/bio', requireLogin, (req, res) => {
-  const bio = (req.body.bio || '').trim();
-  users.updateBio(
-    req.session.userId,
-    bio || 'PC builder and hardware enthusiast.'
-  );
+  if (typeof req.body?.bio !== 'string') {
+    return res.status(400).send('Please submit the bio form.');
+  }
+  const bio = req.body.bio.replace(/\r\n/g, '\n').trim();
+  if (bio.length > 300) {
+    return res.status(400).send('Your bio can contain up to 300 characters.');
+  }
+  users.updateBio(req.session.userId, bio);
   res.redirect('/profile');
 });
 

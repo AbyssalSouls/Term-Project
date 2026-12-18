@@ -129,6 +129,7 @@ body {
 }
 
 .edit-bio-btn {
+    gap: 6px;
     background: none;
     border: none;
     cursor: pointer;
@@ -143,6 +144,8 @@ body {
 }
 
 .bio-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 1rem;
     color: #D1D5DB;
     line-height: 1.5;
